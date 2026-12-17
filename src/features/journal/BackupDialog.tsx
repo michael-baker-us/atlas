@@ -1,5 +1,5 @@
 import { Download, Upload } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { JournalRepository } from '../../data/journalRepository';
 import type { JournalBackup, JournalSnapshot } from '../../domain/journal';
 import JournalDialog from './JournalDialog';
@@ -48,6 +48,10 @@ export default function BackupDialog({
     void navigator.storage?.persisted?.().then((value) => { if (active) setPersistent(value); }).catch(() => {});
     return () => { active = false; };
   }, []);
+
+  useLayoutEffect(() => {
+    if (review) previewHeading.current?.focus();
+  }, [review]);
 
   async function download() {
     if (!repository) return;
@@ -98,7 +102,6 @@ export default function BackupDialog({
         name: file.name, backup, revision: current.revision,
         currentVisits: current.visits.length, currentPreferences: current.preferences.length,
       });
-      requestAnimationFrame(() => previewHeading.current?.focus());
     } catch (issue) {
       setError(issue instanceof Error ? issue.message : 'Atlas couldn’t read this file.');
     } finally {
@@ -129,9 +132,9 @@ export default function BackupDialog({
   }
 
   return <JournalDialog title="Journal backups" busy={busy} onClose={onClose}>
-    <p className={styles.intro}>Your visits, wishes, and notes live in this browser. Clearing site data or changing devices can leave them behind.</p>
+    <p className={styles.intro}>Your visits, wishes, and notes stay in this browser profile. Atlas sends no journal data to the host. Export before clearing site data or switching browsers, devices, or addresses.</p>
     <div className={styles.callout}>
-      <p>Backups contain your private notes and memories in readable JSON. Keep them somewhere you trust.</p>
+      <p>Backups contain readable notes and memories. Keep a copy somewhere you trust. To move a journal, open Atlas in the new browser and choose that backup file.</p>
       <p>{persistent === true ? 'This browser has granted persistent storage.' : 'Keep a backup in case browser storage is cleared.'}
         {snapshot?.lastExportAt && <> Last export prepared {new Intl.DateTimeFormat(undefined, {
           dateStyle: 'medium', timeStyle: 'short',

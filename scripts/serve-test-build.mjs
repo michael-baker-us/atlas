@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { extname, join } from 'node:path';
+import { extname, join, relative, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const mime = {
@@ -9,18 +9,27 @@ const mime = {
   '.css': 'text/css',
   '.json': 'application/json',
   '.geojson': 'application/geo+json',
+  '.txt': 'text/plain',
+  '.webp': 'image/webp',
 };
-const assets = new Map();
-for (const entry of await readdir('dist', { recursive: true, withFileTypes: true })) {
-  if (!entry.isFile()) continue;
-  const path = join(entry.parentPath, entry.name);
-  const body = await readFile(path);
-  const url = path === 'dist/index.html' ? '/atlas/' : `/atlas/${path.slice('dist/'.length)}`;
-  assets.set(url, { mime: mime[extname(path)] ?? 'application/octet-stream', body, gzip: gzipSync(body) });
+async function load(root) {
+  const assets = new Map();
+  for (const entry of await readdir(root, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const path = join(entry.parentPath, entry.name);
+    const body = await readFile(path);
+    const name = relative(root, path).split(sep).join('/');
+    const url = `/atlas/${name}`.replace(/index\.html$/, '');
+    assets.set(url, { mime: mime[extname(path)] ?? 'application/octet-stream', body, gzip: gzipSync(body) });
+  }
+  return assets;
 }
+const assets = await load('dist');
+const previous = process.env.ATLAS_ROLLBACK_DIR && await load(process.env.ATLAS_ROLLBACK_DIR);
 
 createServer((request, response) => {
-  const asset = assets.get(new URL(request.url, 'http://127.0.0.1').pathname);
+  const build = previous && request.headers['x-atlas-build'] === 'previous' ? previous : assets;
+  const asset = build.get(new URL(request.url, 'http://127.0.0.1').pathname);
   if (!asset) {
     response.writeHead(404).end();
     return;

@@ -2,7 +2,7 @@
 
 Atlas is a personal world atlas for exploring places, recording visits and remembering where you want to go. The map is the home screen. You can follow a trail from Lisbon to Madeira and the Azores before entering a single trip.
 
-**Status · M5 personal collections.** Open **My Travels** to browse your visit history and see your country coverage. Open **Bucket List** to filter wishes by priority and show them on the map. Search, trails, and the local journal also work without WebGL. See the [M5 verification](docs/ROADMAP.md#m5-make-the-personal-record-useful).
+**Status · M6 release candidate.** Open **My Travels** to browse your visit history and country coverage. Open **Bucket List** to filter wishes and show them on the map. Search, trails, and the local journal also work without WebGL. See the [M6 verification](docs/ROADMAP.md#m6-verification).
 
 ## Run Atlas locally
 
@@ -40,4 +40,5 @@ These documents are the source of truth for the approved plan. Update the releva
 | [Design](docs/DESIGN.md) | Visual tokens, interaction, responsive layout and accessibility |
 | [Data sources](docs/DATA_SOURCES.md) | Source files, licensing, geographic conventions and data refreshes |
 | [Roadmap](docs/ROADMAP.md) | Milestone dependencies, deliverables, acceptance criteria and test evidence |
+| [Release](docs/RELEASE.md) | Artifact verification, publishing, rollback and moving a journal |
 | [Agent guidance](AGENTS.md) | Persistent engineering and quality expectations |

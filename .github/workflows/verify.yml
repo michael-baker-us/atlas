@@ -1,0 +1,41 @@
+name: Verify Atlas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run release:check
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - run: npm run test:release -- --grep @hosted
+        env:
+          ATLAS_BROWSER: firefox
+      - run: npm run test:release -- --grep @hosted
+        env:
+          ATLAS_BROWSER: webkit
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push'
+        with:
+          name: atlas-site
+          path: dist/
+          if-no-files-found: error

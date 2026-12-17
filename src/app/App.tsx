@@ -20,6 +20,7 @@ import PlaceSearch from '../features/explore/PlaceSearch';
 import JournalFeedback from '../features/journal/JournalFeedback';
 import styles from '../features/explore/Explore.module.css';
 import type { Camera, MapControls, MapLayers } from '../map/MapView';
+import AssetBoundary from './AssetBoundary';
 
 const MapView = lazy(() => import('../map/MapView'));
 const TravelDialog = lazy(() => import('../features/journal/TravelDialog'));
@@ -76,7 +77,8 @@ export default function App() {
     catalogue, countries, cities, countryStatus, cityStatus, requestCities, retryCities, retryCountries,
   } = useCatalogue();
   const [controls, setControls] = useState<MapControls | null>(null);
-  const [mapFailed, setMapFailed] = useState(false);
+  const [mapProblem, setMapProblem] = useState<'render' | 'asset' | null>(null);
+  const mapFailed = mapProblem !== null;
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const [layerMenu, setLayerMenu] = useState(false);
   const [layers, setLayers] = useState<MapLayers>({ cities: true, borders: true, grid: true, personal: true });
@@ -198,7 +200,7 @@ export default function App() {
 
   const mapFailure = useCallback(() => {
     setControls(null);
-    setMapFailed(true);
+    setMapProblem('render');
   }, []);
 
   function navigate(next: Omit<Route, 'depth'>, path: string, nextSheet: SheetSize, trigger?: HTMLElement | null) {
@@ -310,11 +312,14 @@ export default function App() {
             layerTrigger.current?.focus();
           } else if (selected || route.view) clearSelection();
         }}>
-        {!mapFailed && <Suspense fallback={null}>
+        {!mapFailed && <AssetBoundary onError={() => {
+          setControls(null);
+          setMapProblem('asset');
+        }}><Suspense fallback={null}>
           <MapView selected={selected} cities={cities} layers={layers} getPadding={padding} travel={collectionMarks ?? marks} places={byId}
             placeName={(id) => byId.get(id)?.name} onPick={handleMapPick} onReady={setControls}
             onExploreCities={requestCities} onFailure={mapFailure} />
-        </Suspense>}
+        </Suspense></AssetBoundary>}
 
         <header className={styles.masthead}>
           <button type="button" className="wordmark" aria-label="Atlas world view" onClick={() => clearSelection(true)}>
@@ -373,7 +378,9 @@ export default function App() {
           <Globe2 size={35} strokeWidth={1.25} aria-hidden="true" />
           <h1>{mapFailed ? 'Map unavailable' : 'Loading the world map'}</h1>
           {mapFailed && <><p>Search and the country directory still work on this device.</p>
-            <button type="button" onClick={() => setMapFailed(false)}>Retry map</button></>}
+            {mapProblem === 'asset'
+              ? <button type="button" onClick={() => location.reload()}>Reload Atlas</button>
+              : <button type="button" onClick={() => setMapProblem(null)}>Retry map</button>}</>}
         </section>}
 
         {countryStatus === 'error' && <div className="catalogueError" role="alert">
@@ -394,7 +401,9 @@ export default function App() {
                 onClick={() => openPlace(place)}>{place.name}<ArrowRight size={16} aria-hidden="true" /></button>)}
             </section>}
             {reading && <TrailNavigator trail={reading.trail} step={reading.step} onGo={openTrail} onFinish={() => leaveTrail(true)} />}
-            {featured && <Suspense fallback={null}><EditorialProfile placeId={selected.id} /></Suspense>}
+            {featured && <AssetBoundary key={selected.id} fallback={<p>The featured profile could not load.</p>}>
+              <Suspense fallback={null}><EditorialProfile placeId={selected.id} /></Suspense>
+            </AssetBoundary>}
           </>}
           trailAction={reading ? <button type="button" className={styles.resumeEntry} onClick={() => leaveTrail(false)}>
             <Pause size={16} aria-hidden="true" /> Pause trail
@@ -431,7 +440,7 @@ export default function App() {
               <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">
                 Natural Earth <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-              <a href={`${import.meta.env.BASE_URL}licenses/maplibre-gl.txt`}>MapLibre license</a>
+              <a href={`${import.meta.env.BASE_URL}licenses/`}>Data credits and software licenses</a>
             </div>
           </details>
           <span className="credit">Made with Natural Earth</span>
@@ -450,7 +459,17 @@ export default function App() {
         </dialog>}
         {!travelOpen && !backupOpen && journal.feedback && <JournalFeedback feedback={journal.feedback}
           floating onUndo={() => void journal.undo()} onDismiss={() => journal.notify(undefined)} />}
-        <Suspense fallback={null}>
+        {(trailsOpen || travelOpen || backupOpen) && <AssetBoundary fallback={
+          <div className="catalogueError" role="alert">
+            <p>This panel could not load. Reload Atlas to get the current files.</p>
+            <button type="button" onClick={() => location.reload()}>Reload Atlas</button>
+            <button type="button" onClick={() => {
+              setTrailsOpen(false);
+              setTravelOpen(false);
+              setBackupOpen(false);
+            }}>Dismiss</button>
+          </div>
+        }><Suspense fallback={null}>
           {trailsOpen && <TrailPicker resume={route.trail ?? route.resume}
             onStart={openTrail} onClose={() => setTrailsOpen(false)} />}
           {travelOpen && selected && <TravelDialog key={selected.id} place={selected} journal={placeJournal}
@@ -461,7 +480,7 @@ export default function App() {
             knownPlace={(id) => byId.has(id)} catalogueReady={cityStatus === 'ready' && countryStatus === 'ready'}
             unavailable={journal.unavailable} onRetry={journal.retry}
             onRestored={() => journal.notify(undefined)} onClose={() => setBackupOpen(false)} />}
-        </Suspense>
+        </Suspense></AssetBoundary>}
       </main>
     </>
   );

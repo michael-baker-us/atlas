@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-**Current status · M5 implemented.** My Travels and Bucket List work with the local journal, reviewed country checklist and map. Formative sessions, physical-phone testing and manual screen-reader checks remain open.
+**Current status · M6 release candidate.** The static artifact and local rollback have been verified. Publishing and hosted verification await an approved destination and release authorization. Formative sessions, physical-phone testing and manual screen-reader checks remain open.
 
 Each milestone ends in a working demonstration with its own acceptance test. **Stop after M2 for a map review.** Defer journal and editorial expansion until exploring the empty world feels satisfying on a phone and a laptop.
 
@@ -155,6 +155,22 @@ Verified on 17 December 2026 from a local production build. Lint, the TypeScript
 **Accept when** a fresh browser can explore, save, revisit and restore from the deployed subpath without keys or third-party dependencies. No personal files ship. The accessibility, data rights, recovery and device checks pass.
 
 **Test** Chromium, Firefox and WebKit plus physical iOS Safari and Android Chrome. Check keyboard-only operation, VoiceOver, graphics context loss, slow loading, a stale asset, a direct hash link, a prior backup and a compatible rollback.
+
+### M6 verification
+
+Candidate verified on 17 December 2026 from the local production build on an Apple M3 MacBook Air, based on M5 commit `7a28f9e`. Locked install, lint, TypeScript and Vite, 24 unit and data tests, 30 Chromium browser tests, Firefox and WebKit release smoke tests, and the separate rollback and baseline tests passed. See the [release runbook](RELEASE.md) for artifact, publishing and rollback commands.
+
+| Check | Result |
+| --- | --- |
+| Cross-browser release journey | Chromium 160, Firefox 162 and WebKit 27.2 opened a direct hash link, saved and revisited Portugal, restored a downloaded backup in a fresh browser profile and opened the credits with only same-site requests. Keyboard focus returned from the journal and moved to the restore preview. Axe passed on the credits. Safari on the iOS 26.5 iPhone 17 simulator also rendered the Portugal deep link and map. |
+| Slow loading and recovery | Chromium retained France during delayed map loading and graphics context loss. Retry restored the map. A missing map bundle left the directory available. Reload recovered the current map and kept the selected destination. |
+| Backup and rollback | Exported from the M5 build, restored and added a visit on the candidate, then switched assets back to M5 on the same origin. The older build exported the same visits, wishes and notes. The journal database and backup formats are compatible with M5. |
+| Static artifact | The 43-file, 6,502,862-byte site passed the manifest, entrypoint and photo checksum checks. The archived files matched the checked build byte for byte. The audit rejected an injected example journal file. Both workflows passed local `actionlint` validation. |
+| Desktop performance | Five cold Chromium 160 loads with Metal at 10 Mbps and 100 ms configured latency had a median selectable-map time of 1.132 seconds. Median compressed transfer was 1,571,788 bytes through readiness. The ten-second pan averaged 60 frames per second and warm search p95 was 4.7 ms. M5 measured 1.125 seconds, 1,571,586 bytes, 60 frames per second and 4.5 ms. |
+
+**Implementation choices.** The deploy workflow is manually dispatched with a verified build run ID so release and rollback use tested files without rebuilding. Missing lazy bundles are isolated to the affected part of the app. The map credits now link to a local page with geographic references and bundled software notices. See [release architecture](ARCHITECTURE.md#build-release-and-rollback) and [release credits](DATA_SOURCES.md#release-credits-and-notices).
+
+**Open verification.** The local repository has no configured remote. On an approved host, verify the workflows, HTTPS and compression, the public deep link, and the fresh-profile journal journey. Physical iOS Safari and Android Chrome performance, manual VoiceOver and TalkBack checks, and the five formative sessions need devices or participants.
 
 ## Evidence and follow-up
 

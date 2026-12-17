@@ -85,3 +85,7 @@ Keep a manifest for each release with source URL, upstream version, retrieval da
 5. Test existing backups against the new mapping. Version the catalogue and publish the reviewed outputs together. Retain the previous snapshot for recovery.
 
 See [architecture](ARCHITECTURE.md#how-the-map-works) for preparation, rendering and performance constraints.
+
+## Release credits and notices
+
+The local credits page links to Natural Earth and the UN references. Each featured photograph keeps its creator and license beside the story. Release builds include the direct and bundled software notices from the locked npm install. The list covers the packages in the application and MapLibre's renderer and worker. The npm archive for `murmurhash-js` declares MIT but omits the license text, so Atlas retains the upstream notice. [MurmurHash.js license](https://github.com/garycourt/murmurhash-js#license-mit)

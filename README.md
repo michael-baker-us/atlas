@@ -2,7 +2,7 @@
 
 Atlas is a personal world atlas for exploring places, recording visits and remembering where you want to go. The map is the home screen. You can follow a trail from Lisbon to Madeira and the Azores before entering a single trip.
 
-**Status · M2 map review.** Explore the interactive world map, search countries and selected cities, and follow nearby places. The search and country directory also work without WebGL. See the [M2 review](docs/ROADMAP.md#m2-finish-the-exploration-experience).
+**Status · M3 local travel journal.** Search countries and selected cities, open a place to record visits or keep a wish, and use Journal backups to export or restore your records. The search and country directory also work without WebGL. See the [M3 verification](docs/ROADMAP.md#m3-make-the-map-personal-and-recoverable).
 
 ## Run Atlas locally
 
@@ -27,7 +27,7 @@ The client uses React, TypeScript, Vite and MapLibre GL JS. It serves the geogra
 
 ## Where your data will live
 
-Visits and notes will stay in the current browser profile on this device. Clearing browser data or changing hosts can make them unavailable. Export a private JSON backup regularly and before changing devices or domains. Local storage does not guarantee offline startup or isolate data from other scripts on the same origin. See [storage and recovery](docs/ARCHITECTURE.md#storage-privacy-and-recovery).
+Visits, wishes, and notes stay in the current browser profile on this device. Clearing browser data or changing hosts can make them unavailable. Open Journal backups to download a private JSON file, especially before switching devices or domains. A restore previews which records it will replace. Keep backups private because they contain readable notes and memories. See [storage and recovery](docs/ARCHITECTURE.md#storage-privacy-and-recovery).
 
 ## Repository guide
 

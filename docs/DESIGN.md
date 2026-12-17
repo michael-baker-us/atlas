@@ -33,6 +33,8 @@ Keep Explore, My Travels and Bucket List in the same order across screen sizes. 
 
 In M2 the map is the only application view. Desktop places the search beside the wordmark and keeps map controls opposite the place panel. On narrow screens, search spans the header and the panel becomes a bottom sheet. Users can drag its handle or use the expand and collapse buttons. Place selection preserves space above the sheet for the map.
 
+M3 adds a travel journal button to the place panel. It spells out the current status and opens a focused editor with visit, wish and note controls. A confirmed write surfaces Undo, and an error leaves the draft visible. Journal backups open from the header and show current and incoming record counts before a restore.
+
 ## Map interactions
 
 - **Point or tap.** Hover can preview a name. Every action must also work without hover. Prioritize visible point symbols over polygons and offer a chooser for overlapping targets.

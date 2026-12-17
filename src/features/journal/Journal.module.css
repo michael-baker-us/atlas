@@ -1,0 +1,116 @@
+.dialog {
+  width: min(33rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(.9rem, 4vw, 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 18px 64px #040b14b8;
+}
+.dialog::backdrop { background: #040a12b5; }
+.header { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+.header h2 { align-self: center; margin: 0; font: 400 clamp(1.5rem, 5vw, 2.15rem)/1.08 var(--serif); overflow-wrap: anywhere; }
+.header button { flex-shrink: 0; margin-right: -.35rem; }
+.intro { margin: .65rem 0 1rem; color: var(--secondary); font-size: .9rem; }
+.form { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--border); }
+.form h3, .visits h3, .preview h3 { margin: 0 0 .6rem; font-size: 1rem; font-weight: 640; }
+.form label { display: grid; gap: .4rem; margin-bottom: .7rem; color: var(--text); font-size: .875rem; }
+.form textarea, .form input:not([type="checkbox"]), .form select {
+  width: 100%;
+  min-height: 44px;
+  padding: .6rem .65rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--ocean);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.form textarea { min-height: 5rem; resize: vertical; }
+.form textarea::placeholder { color: var(--secondary); }
+.form :is(input, textarea, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.form .checkbox { display: flex; align-items: center; min-height: 44px; gap: .55rem; }
+.checkbox input { accent-color: var(--accent); width: 17px; height: 17px; }
+.button, .primary, .danger {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .4rem .7rem;
+  background: #152936;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: .85rem;
+}
+.primary { color: #c7f7f2; background: #17424b; border-color: #397782; }
+.danger { color: #ffd9d4; background: #46292d; border-color: #805059; }
+.primary:hover:not(:disabled) { background: #205560 !important; }
+.danger:hover:not(:disabled) { background: #603842 !important; }
+.dialog button:disabled { cursor: default; }
+.statuses {
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem;
+}
+.statuses legend { padding: 0; margin-bottom: .4rem; font-size: .85rem; }
+.statuses button { justify-content: flex-start; text-align: left; }
+.statuses button[aria-pressed="true"] { border-color: currentColor; }
+[data-tone="visited"] svg { color: #49d6a6; }
+[data-tone="want"] svg { color: #78b7ff; }
+[data-tone="dream"] svg { color: #c4b2ff; }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.visits, .preview { border-top: 1px solid var(--border); padding-top: .8rem; margin-top: 1rem; }
+.visits article { padding-bottom: .7rem; }
+.visits article + article { border-top: 1px solid var(--border); padding-top: .65rem; }
+.visits h4 { margin: .1rem 0 .4rem; font-size: .875rem; }
+.memory { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--secondary); font-size: .875rem; }
+.callout {
+  margin: .65rem 0;
+  border-left: 2px solid #467080;
+  padding: .55rem .7rem;
+  color: var(--secondary);
+  background: #132533;
+  font-size: .875rem;
+}
+.callout p { margin: .3rem 0; }
+.preview p, .preview dl { margin: .55rem 0; font-size: .875rem; }
+.preview dt { color: var(--secondary); }
+.preview dd { margin: 0 0 .45rem; }
+.filename { display: block; overflow-wrap: anywhere; color: var(--secondary); }
+.error { color: #ffd3c9; font-size: .875rem; }
+.success { color: #a8ebd6; font-size: .875rem; }
+.feedback, .toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+  padding: .35rem .55rem;
+  background: #183242;
+  border: 1px solid #426072;
+  border-radius: 8px;
+  font-size: .85rem;
+}
+.feedback { margin-top: .85rem; }
+.feedback button { flex-shrink: 0; }
+.toast {
+  position: absolute;
+  z-index: 4;
+  top: calc(max(var(--gutter), env(safe-area-inset-top)) + 3.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 1.25rem);
+  box-shadow: 0 10px 26px #040b1477;
+}
+.toast > span { margin-inline: .25rem; }
+@media (max-width: 759px) {
+  .toast { top: calc(max(var(--gutter), env(safe-area-inset-top)) + 6.4rem); }
+}

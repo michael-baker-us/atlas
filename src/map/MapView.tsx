@@ -4,6 +4,9 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Feature, Point } from 'geojson';
 import type { FilterSpecification, GeoJSONSource, PaddingOptions, Point as ScreenPoint } from 'maplibre-gl';
 import type { Coordinates, Place } from '../data/places';
+import type { TravelMark } from '../domain/journal';
+import sourcePlaceIds from '../../data/place-ids.json';
+import { addTravelImages, travelIcon } from './travelStyle';
 import { cityLayers, countryLabels, mapStyle } from './style';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
@@ -27,15 +30,19 @@ export interface MapLayers {
   cities: boolean;
   borders: boolean;
   grid: boolean;
+  personal: boolean;
 }
 
+const countryFeatures = new Map(Object.entries(sourcePlaceIds).map(([id, placeId]) => [placeId, Number(id)]));
 const labelIds = countryLabels.map((layer) => layer.id);
 const cityIds = cityLayers.map((layer) => layer.id);
-const pointLayers = ['tiny', 'active-point', 'chosen-city-marker', ...cityIds];
+const pointLayers = ['travel-marks', 'tiny', 'active-point', 'chosen-city-marker', ...cityIds];
 const allHits = [...pointLayers, ...labelIds, 'countries'];
 
 interface Props {
   selected?: Place;
+  travel: Map<string, TravelMark>;
+  places: Map<string, Place>;
   cities: Place[];
   layers: MapLayers;
   getPadding: () => Required<PaddingOptions>;
@@ -55,9 +62,11 @@ function cityFeature(place: Place): Feature<Point> {
 }
 
 export default function MapView({
-  selected, cities, layers, getPadding, placeName, onPick, onReady, onExploreCities, onFailure,
+  selected, cities, layers, travel, places, getPadding, placeName, onPick, onReady, onExploreCities, onFailure,
 }: Props) {
   const container = useRef<HTMLDivElement>(null);
+  const paintedCountries = useRef(new Map<number, string>());
+  const hadTravelMarks = useRef(false);
   const hover = useRef<HTMLDivElement>(null);
   const currentMap = useRef<LibreMap>(null);
   const handlePick = useEffectEvent(onPick);
@@ -128,6 +137,7 @@ export default function MapView({
     observer.observe(element);
 
     map.on('load', () => {
+      addTravelImages(map);
       const hideHover = () => { if (hover.current) hover.current.hidden = true; };
       map.on('click', (event) => {
         hideHover();
@@ -170,6 +180,8 @@ export default function MapView({
     return () => {
       observer.disconnect();
       currentMap.current = null;
+      paintedCountries.current.clear();
+      hadTravelMarks.current = false;
       map.remove();
     };
   }, [getPadding, onExploreCities, onFailure, onReady]);
@@ -208,13 +220,49 @@ export default function MapView({
     const update = () => {
       for (const [id, visible] of [
         ...cityIds.map((id) => [id, layers.cities] as const),
-        ['borders', layers.borders], ['disputed', layers.borders], ['graticule', layers.grid],
+        ['travel-marks', layers.personal], ['borders', layers.borders], ['disputed', layers.borders], ['graticule', layers.grid],
       ] as const) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
     };
     if (map.getLayer('graticule')) update();
     else map.once('load', update);
     return () => { map.off('load', update); };
   }, [layers]);
+
+  useEffect(() => {
+    const map = currentMap.current;
+    if (!map) return;
+    const update = () => {
+      const previous = paintedCountries.current;
+      const next = new Map<number, string>();
+      const features: Feature<Point>[] = [];
+      if (layers.personal) for (const [id, state] of travel) {
+        const countryId = countryFeatures.get(id);
+        if (countryId) {
+          const tone = state.visited ? 'visited' : state.wish;
+          if (tone) {
+            next.set(countryId, tone);
+            if (previous.get(countryId) !== tone) {
+              map.setFeatureState({ source: 'countries', id: countryId }, { travel: tone });
+            }
+          }
+        }
+        const place = places.get(id);
+        if (place) features.push({
+          type: 'Feature', id, properties: { place: id, icon: travelIcon(state) },
+          geometry: { type: 'Point', coordinates: place.center },
+        });
+      }
+      for (const id of previous.keys()) if (!next.has(id)) map.removeFeatureState({ source: 'countries', id }, 'travel');
+      paintedCountries.current = next;
+      if (features.length || hadTravelMarks.current) {
+        map.getSource<GeoJSONSource>('travel-marks')?.setData({ type: 'FeatureCollection', features });
+      }
+      hadTravelMarks.current = features.length > 0;
+    };
+    if (map.getLayer('travel-marks') && map.hasImage('visited')) update();
+    else map.once('load', update);
+    return () => { map.off('load', update); };
+  }, [travel, places, layers.personal]);
 
   return <>
     <div className="mapCanvas" ref={container} aria-hidden="true" />

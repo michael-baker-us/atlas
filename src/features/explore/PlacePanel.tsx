@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Crosshair, MapPin, X } from 'lucide-react';
 import { useRef } from 'react';
-import type { Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { describePlace, formatCoordinates } from '../../data/places';
 import type { Place } from '../../data/places';
 import styles from './Explore.module.css';
@@ -18,6 +18,7 @@ interface Props {
   panelRef: Ref<HTMLElement>;
   scrollRef: Ref<HTMLDivElement>;
   headingRef: Ref<HTMLHeadingElement>;
+  journalAction?: ReactNode;
   canGoBack: boolean;
   onBack: () => void;
   onClose: () => void;
@@ -29,7 +30,7 @@ interface Props {
 
 export default function PlacePanel({
   place, countries, nearby, cities, cityStatus, size, panelRef, scrollRef,
-  headingRef, canGoBack, onBack, onClose, onSize, onFrame, onPick, onRetry,
+  headingRef, journalAction, canGoBack, onBack, onClose, onSize, onFrame, onPick, onRetry,
 }: Props) {
   const dragStart = useRef<number>(null);
   const sizeKeys: SheetSize[] = ['peek', 'half', 'full'];
@@ -69,6 +70,7 @@ export default function PlacePanel({
         {onFrame && <button className="iconButton" aria-label="Frame on map" title="Frame on map"
           onClick={onFrame}><Crosshair size={18} /></button>}
       </div>
+      {journalAction}
     </div>
     <div className={styles.panelBody} ref={scrollRef} data-testid="place-panel-scroll">
       {parent && <section>

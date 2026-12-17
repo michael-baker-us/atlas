@@ -1,6 +1,7 @@
 import type { FeatureCollection, LineString, Point } from 'geojson';
 import type { LayerSpecification, StyleSpecification } from 'maplibre-gl';
 import { atlasAssets } from '../data/places';
+import { travelColors } from './travelStyle';
 
 const grid: FeatureCollection<LineString> = {
   type: 'FeatureCollection',
@@ -82,6 +83,7 @@ export const mapStyle: StyleSpecification = {
     grid: { type: 'geojson', data: grid },
     oceans: { type: 'geojson', data: oceans },
     cities: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+    'travel-marks': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     'chosen-city': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
   },
   layers: [
@@ -93,14 +95,19 @@ export const mapStyle: StyleSpecification = {
     {
       id: 'countries', type: 'fill', source: 'countries',
       paint: {
-        'fill-color': '#24394a',
+        'fill-color': ['match', ['coalesce', ['feature-state', 'travel'], 'none'],
+          'visited', travelColors.visited.fill, 'want', travelColors.want.fill,
+          'dream', travelColors.dream.fill, '#24394a'],
         'fill-outline-color': '#365365',
       },
     },
     {
       id: 'active-fill', type: 'fill', source: 'countries',
       filter: ['==', ['get', 'place'], ''],
-      paint: { 'fill-color': '#296871' },
+      paint: {
+        'fill-color': '#296871',
+        'fill-opacity': ['case', ['==', ['coalesce', ['feature-state', 'travel'], 'none'], 'none'], 1, 0.17],
+      },
     },
     {
       id: 'lakes', type: 'fill', source: 'context',
@@ -134,6 +141,16 @@ export const mapStyle: StyleSpecification = {
     },
     ...countryLabels,
     ...cityLayers,
+    {
+      id: 'travel-marks', type: 'symbol', source: 'travel-marks',
+      layout: {
+        'icon-image': ['get', 'icon'],
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 0, 0.65, 3, 0.8, 6, 1],
+        'icon-offset': [0, -16],
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+      },
+    },
     {
       id: 'chosen-city-marker', type: 'circle', source: 'chosen-city',
       paint: { 'circle-color': '#54dadb', 'circle-radius': 6, 'circle-stroke-color': '#0a1624', 'circle-stroke-width': 2 },

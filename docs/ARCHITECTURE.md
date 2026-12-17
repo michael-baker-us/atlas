@@ -72,6 +72,14 @@ Browser data can be cleared or [evicted](https://developer.mozilla.org/en-US/doc
 
 Pages projects under the same host can [share an origin](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy). A database name prevents accidental collisions but offers no isolation from scripts on that origin. Use a dedicated trusted host or hosting account before recording sensitive material. No third-party scripts, analytics, public journal files or automatic uploads. Hosting still exposes ordinary asset requests to the host. A domain move requires an export and restore.
 
+### M3 implementation details
+
+- The shell opens the Dexie repository after the map has loaded or the journal is opened. Dexie live queries publish transactional snapshots. Each visit has its own ID and an optional day or year, and each preference belongs to one Atlas place. The public geographic assets stay independent of the private journal.
+- Database schema v2 adds journal metadata to the v1 visit and preference tables. Each mutation changes the journal revision in the same transaction as the records. Undo carries the previous records for the affected place. Undo and a confirmed restore both check the revision so a newer edit from another tab survives.
+- The version 1 JSON backup has its own schema version and includes the catalogue version and export time. Runtime validation checks file size, structure, dates and duplicate keys. Restore retains unknown place IDs, previews the effect of replacement and applies it with one IndexedDB transaction. The export date records when Atlas prepared a download.
+- Country fill uses MapLibre feature state. A separate point source contains only public coordinates, place IDs and travel symbols. A city mark does not color its parent country. The map hides personal fills and symbols together through the layer toggle.
+- IndexedDB may fail or be blocked, so map exploration stays independent of journal writes. A failed write keeps the current draft visible. Distribution notices for Dexie and Zod ship with the static assets.
+
 ## Future accounts and publishing
 
 Later, keep anonymous use intact. Introduce opt-in accounts behind the repository interface, with explicit local import, per-user authorization, record revisions, deletion markers and conflict review for competing notes. Publish only a separate allowlisted snapshot with preview and revocation. Never expose raw backups. Review photo storage, metadata removal, access controls and bandwidth costs before uploads.

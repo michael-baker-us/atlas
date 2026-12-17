@@ -24,7 +24,8 @@ export type CityRow = [
   aliases?: string[],
 ];
 
-export const atlasAssets = `${import.meta.env.BASE_URL}atlas/v1/`;
+export const catalogueVersion = 'v1';
+export const atlasAssets = `${import.meta.env.BASE_URL}atlas/${catalogueVersion}/`;
 export const isCityId = (id: string | null) => id?.startsWith('city-') ?? false;
 
 export function readPlaceId(hash: string) {

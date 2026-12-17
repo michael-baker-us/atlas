@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-**Current status · M2 implemented and ready for map review.** Desktop and touch-emulated checks pass. Physical-phone and manual screen-reader checks remain open.
+**Current status · M3 implemented.** The local journal, map marks and backup recovery pass desktop and touch-emulated checks. Physical-phone and manual screen-reader checks remain open.
 
 Each milestone ends in a working demonstration with its own acceptance test. **Stop after M2 for a map review.** Defer journal and editorial expansion until exploring the empty world feels satisfying on a phone and a laptop.
 
@@ -67,7 +67,7 @@ Verified on 16 December 2026 from a local production build. Lint, the TypeScript
 | Desktop load | Five cold loads on the Apple M3 MacBook Air using Chromium 160 and Metal graphics at 10 Mbps and 100 ms configured latency. Median readiness was 1.109 seconds, with 1,525,250 compressed response-body bytes. The city data loaded after the first map interaction when needed. |
 | Desktop pan and warm search | The ten-second pan averaged 60.1 browser animation frames per second. The 95th-percentile warm search response was 4.8 ms across 50 queries. |
 
-**Open verification.** Confirm the map, touch interaction and device budget on a physical phone, and run a manual screen-reader journey. The milestone remains at the map review before journal work.
+**Open verification.** Confirm the map, touch interaction and device budget on a physical phone, and run a manual screen-reader journey. These checks carry forward from the map review.
 
 **Implementation choices.** The city file is a compact local snapshot. The portrait map allows space above and below the world to fit its full width. The three available overlays cover city labels, political borders and the coordinate grid. See [M2 implementation details](ARCHITECTURE.md#m2-implementation-details) and the [city snapshot](DATA_SOURCES.md#m2-city-snapshot).
 
@@ -80,6 +80,20 @@ Verified on 16 December 2026 from a local production build. Lint, the TypeScript
 **Accept when** a saved place becomes visited without losing its note, survives refresh and can be saved again for a return. A fresh profile restores equivalent records. An invalid backup leaves the previous journal unchanged.
 
 **Test** every status transition, date precision, reload, failed writes, quota errors, interrupted imports, older schemas and unresolved IDs. Verify no request carries notes or visit data.
+
+### M3 verification
+
+Verified on 16 December 2026 from a local production build. Lint, TypeScript and Vite, 15 unit and data tests, 17 Chromium browser tests and the desktop performance run passed.
+
+| Check | Result |
+| --- | --- |
+| Journal and map | Saved wishes became visits while retaining the place note. Undo restored the previous records. Return wishes coexisted with visits. Date precision, reload, explicit removal and map layer visibility passed. |
+| Backup and recovery | A downloaded JSON file restored equivalent records in a fresh browser profile after confirmation. Invalid and unsupported backups were rejected. Unknown place IDs survived restore and export. A v1 database upgraded with its records intact. |
+| Failure and privacy | A quota failure preserved the draft and rolled back the write. An interrupted import preserved the earlier journal. Stale Undo and restore operations rejected newer edits. Browser requests contained none of the test notes or memories. |
+| Mobile and accessibility | Reviewed the journal editor and backup dialog in a narrow viewport. Automated axe and keyboard focus checks passed. A WebKit 27.2 iPhone 15 profile saved and reloaded a wish and note with WebGL enabled and disabled. |
+| Desktop performance | On the same Apple M3 and Chromium setup as M2, five cold loads had a median readiness of 1.116 seconds and transferred 1.53–1.56 MB under gzip. The sampling window sometimes included the asynchronously loaded journal repository. The pan averaged 60 browser animation frames per second, and warm search p95 was 4.6 ms. |
+
+The repository uses a separate database revision and backup schema version. Confirmed imports replace the local journal atomically, and map styling reads derived travel marks. See [M3 implementation details](ARCHITECTURE.md#m3-implementation-details).
 
 ## M4 Give people a reason to wander
 

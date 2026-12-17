@@ -35,6 +35,8 @@ In M2 the map is the only application view. Desktop places the search beside the
 
 M3 adds a travel journal button to the place panel. It spells out the current status and opens a focused editor with visit, wish and note controls. A confirmed write surfaces Undo, and an error leaves the draft visible. Journal backups open from the header and show current and incoming record counts before a restore.
 
+M4 adds a trail picker to the header. The place panel shows the current step and lets the reader move, pause, or return to a trail. A featured profile starts with a credited photograph when available, followed by a concise fact and its source. On narrow screens the trail starts in the half-height sheet. Expanding it opens a full reading view, with a collapse control to see the map again.
+
 ## Map interactions
 
 - **Point or tap.** Hover can preview a name. Every action must also work without hover. Prioritize visible point symbols over polygons and offer a chooser for overlapping targets.

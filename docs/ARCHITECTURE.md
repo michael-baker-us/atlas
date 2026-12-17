@@ -80,6 +80,12 @@ Pages projects under the same host can [share an origin](https://developer.mozil
 - Country fill uses MapLibre feature state. A separate point source contains only public coordinates, place IDs and travel symbols. A city mark does not color its parent country. The map hides personal fills and symbols together through the layer toggle.
 - IndexedDB may fail or be blocked, so map exploration stays independent of journal writes. A failed write keeps the current draft visible. Distribution notices for Dexie and Zod ship with the static assets.
 
+## M4 discovery implementation
+
+- The trail index stores three ordered sequences of existing Atlas place IDs. The shell represents an active stop with a one-based trail URL such as `#/trail/atlantic/2`. A detour uses the existing place URL and retains a return pointer in browser history. Back restores the previous step, camera and panel scroll position. Resume opens the saved step and frames its destination.
+- The trail picker uses the index alone. Featured profiles and photo credit metadata load separately when a featured place opens. The browser requests one local WebP size for the current story. A failed photo leaves the sourced text and trail controls available.
+- The trail navigator remains inside the existing place panel. It advances only when the reader acts. The same place ID addresses the destination, its journal records and its map feature. Saving a trail stop uses the M3 transaction path without introducing trail-specific journal records.
+
 ## Future accounts and publishing
 
 Later, keep anonymous use intact. Introduce opt-in accounts behind the repository interface, with explicit local import, per-user authorization, record revisions, deletion markers and conflict review for competing notes. Publish only a separate allowlisted snapshot with preview and revocation. Never expose raw backups. Review photo storage, metadata removal, access controls and bandwidth costs before uploads.

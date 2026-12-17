@@ -2,7 +2,7 @@
 
 Atlas is a personal world atlas for exploring places, recording visits and remembering where you want to go. The map is the home screen. You can follow a trail from Lisbon to Madeira and the Azores before entering a single trip.
 
-**Status · M3 local travel journal.** Search countries and selected cities, open a place to record visits or keep a wish, and use Journal backups to export or restore your records. The search and country directory also work without WebGL. See the [M3 verification](docs/ROADMAP.md#m3-make-the-map-personal-and-recoverable).
+**Status · M4 discovery trails.** Use **Take a trail** to explore the Atlantic, Kansai, or the Andes. You can pause at any stop, branch off to another destination, and return to the trail. Search, trails, and the local journal also work without WebGL. See the [M4 verification](docs/ROADMAP.md#m4-give-people-a-reason-to-wander).
 
 ## Run Atlas locally
 

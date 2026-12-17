@@ -1,11 +1,14 @@
-import { Archive, ArrowUpRight, Bookmark, Compass, Globe2, Layers3, List, Minus, Plus, RotateCcw } from 'lucide-react';
+import { Archive, ArrowUpRight, Bookmark, Compass, Globe2, Layers3, List, Minus, Pause, Plus, RotateCcw, Route as RouteIcon } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPlaceSearch, nearbyPlaces } from '../data/discovery';
 import { describePlace, readPlaceId } from '../data/places';
 import type { Coordinates, Place } from '../data/places';
+import { readTrail, resolveTrail, trailForPlace, trailHash } from '../data/trails';
+import type { TrailPosition } from '../data/trails';
 import { useCatalogue } from '../data/useCatalogue';
 import { useJournal } from '../data/useJournal';
 import { emptyPlace, statusLabel, travelMarks } from '../domain/journal';
+import { TrailNavigator } from '../features/discovery/TrailNavigator';
 import CountryDirectory from '../features/explore/CountryDirectory';
 import PlacePanel from '../features/explore/PlacePanel';
 import type { SheetSize } from '../features/explore/PlacePanel';
@@ -17,6 +20,8 @@ import type { Camera, MapControls, MapLayers } from '../map/MapView';
 const MapView = lazy(() => import('../map/MapView'));
 const TravelDialog = lazy(() => import('../features/journal/TravelDialog'));
 const BackupDialog = lazy(() => import('../features/journal/BackupDialog'));
+const TrailPicker = lazy(() => import('../features/discovery/TrailPicker'));
+const EditorialProfile = lazy(() => import('../features/discovery/EditorialProfile'));
 const layerOptions = [
   ['cities', 'City labels'], ['borders', 'Political borders'], ['grid', 'Coordinate grid'], ['personal', 'My travel marks'],
 ] as const;
@@ -27,6 +32,7 @@ interface ViewState {
   camera?: Camera;
   scroll?: number;
   sheet?: SheetSize;
+  resume?: TrailPosition;
 }
 
 interface Route {
@@ -37,6 +43,8 @@ interface Route {
   anchor?: Coordinates;
   focus?: boolean;
   preserveCamera?: boolean;
+  trail?: TrailPosition;
+  resume?: TrailPosition;
 }
 
 function historyView(): ViewState | undefined {
@@ -45,9 +53,11 @@ function historyView(): ViewState | undefined {
 
 function readRoute(): Route {
   const saved = historyView();
-  const id = readPlaceId(location.hash);
+  const trail = readTrail(location.hash);
+  const id = resolveTrail(trail)?.stop.placeId ?? readPlaceId(location.hash);
   return {
-    id, depth: saved?.depth ?? 0, camera: saved?.camera, scroll: saved?.scroll,
+    id, trail, resume: resolveTrail(saved?.resume) ? saved?.resume : undefined,
+    depth: saved?.depth ?? 0, camera: saved?.camera, scroll: saved?.scroll,
     preserveCamera: !id && !saved?.camera,
   };
 }
@@ -63,11 +73,13 @@ export default function App() {
   const [layers, setLayers] = useState<MapLayers>({ cities: true, borders: true, grid: true, personal: true });
   const [travelOpen, setTravelOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [trailsOpen, setTrailsOpen] = useState(false);
   const [route, setRoute] = useState(readRoute);
-  const [sheet, setSheet] = useState<SheetSize>(() => historyView()?.sheet ?? 'peek');
+  const [sheet, setSheet] = useState<SheetSize>(() => historyView()?.sheet ?? (route.trail ? 'half' : 'peek'));
   const [choices, setChoices] = useState<{ places: Place[]; anchor: Coordinates } | null>(null);
   const atlas = useRef<HTMLElement>(null);
   const directoryTrigger = useRef<HTMLButtonElement>(null);
+  const trailsTrigger = useRef<HTMLButtonElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const layerTrigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -82,6 +94,8 @@ export default function App() {
   const byId = useMemo(() => new Map(allPlaces.map((place) => [place.id, place])), [allPlaces]);
   const search = useMemo(() => createPlaceSearch(allPlaces, countries), [allPlaces, countries]);
   const selected = route.id ? byId.get(route.id) : undefined;
+  const reading = resolveTrail(route.trail);
+  const featured = selected && trailForPlace(selected.id);
   const mapReady = Boolean(controls) && !mapFailed;
   const journal = useJournal(mapReady || mapFailed || travelOpen || backupOpen);
   const marks = useMemo(() => travelMarks(journal.snapshot), [journal.snapshot]);
@@ -105,10 +119,12 @@ export default function App() {
 
   useEffect(() => {
     const restore = () => {
+      const nextRoute = readRoute();
       setChoices(null);
       setTravelOpen(false);
-      setSheet(historyView()?.sheet ?? 'peek');
-      setRoute({ ...readRoute(), focus: true });
+      setTrailsOpen(false);
+      setSheet(historyView()?.sheet ?? (nextRoute.trail ? 'half' : 'peek'));
+      setRoute({ ...nextRoute, focus: true });
     };
     window.addEventListener('popstate', restore);
     return () => window.removeEventListener('popstate', restore);
@@ -141,8 +157,10 @@ export default function App() {
     if (!controls || (committedCamera.current?.route === route && committedCamera.current.controls === controls)) return;
     committedCamera.current = { route, controls };
     if (route.camera) controls.restore(route.camera);
-    else if (selected) controls.locate(selected, route.anchor);
-    else if (!route.preserveCamera) controls.reset();
+    else if (!route.preserveCamera) {
+      if (selected) controls.locate(selected, route.anchor);
+      else controls.reset();
+    }
   }, [controls, route, selected]);
 
   useEffect(() => {
@@ -155,22 +173,46 @@ export default function App() {
     setMapFailed(true);
   }, []);
 
-  function openPlace(place: Place, anchor?: Coordinates, trigger?: HTMLElement | null) {
+  function navigate(next: Omit<Route, 'depth'>, path: string, nextSheet: SheetSize, trigger?: HTMLElement | null) {
     if (trigger && !panel.current?.contains(trigger)) returnFocus.current = trigger;
-    const depth = route.depth + 1;
-    if (place.id !== route.id) {
+    let depth = route.depth;
+    if (path !== location.hash) {
       history.replaceState({
         atlas: true, depth: route.depth, camera: controls?.snapshot(), scroll: panelScroll.current?.scrollTop, sheet,
+        resume: route.resume,
       } satisfies ViewState, '');
-      history.pushState({ atlas: true, depth } satisfies ViewState, '', `#/place/${place.id}`);
-      setSheet('peek');
+      depth += 1;
+      history.pushState({ atlas: true, depth, resume: next.resume, sheet: nextSheet } satisfies ViewState, '', path);
+      setSheet(nextSheet);
     }
-    setRoute({ id: place.id, depth: place.id === route.id ? route.depth : depth, anchor, focus: !anchor });
+    setRoute({ ...next, depth });
+  }
+
+  function openPlace(place: Place, anchor?: Coordinates, trigger?: HTMLElement | null) {
+    // Selecting the visible trail stop on the map keeps the reader at that stop.
+    if (route.trail && place.id === route.id && anchor) return;
+    navigate({ id: place.id, anchor, focus: !anchor, resume: route.trail ?? route.resume },
+      `#/place/${place.id}`, 'peek', trigger);
+  }
+
+  function openTrail(position: TrailPosition) {
+    const entry = resolveTrail(position);
+    if (!entry) return;
+    setTrailsOpen(false);
+    navigate({ id: entry.stop.placeId, trail: position, focus: true },
+      trailHash(position), route.trail ? sheet : 'half', trailsOpen ? trailsTrigger.current : undefined);
+  }
+
+  function leaveTrail(finished: boolean) {
+    if (!selected) return;
+    navigate({ id: selected.id, focus: true, preserveCamera: true, resume: finished ? undefined : route.trail },
+      `#/place/${selected.id}`, sheet);
   }
 
   function clearSelection(reset = false) {
-    history.replaceState({ atlas: true, depth: route.depth } satisfies ViewState, '', location.pathname + location.search);
-    setRoute({ id: null, depth: route.depth, preserveCamera: !reset });
+    const resume = route.trail ?? route.resume;
+    history.replaceState({ atlas: true, depth: route.depth, resume } satisfies ViewState, '', location.pathname + location.search);
+    setRoute({ id: null, depth: route.depth, preserveCamera: !reset, resume });
     setSheet('peek');
     const trigger = returnFocus.current?.isConnected ? returnFocus.current : searchInput.current;
     if (!reset) trigger?.focus();
@@ -209,7 +251,7 @@ export default function App() {
       <main className="atlas" ref={atlas} aria-label="Atlas world explorer"
         data-map-state={mapFailed ? 'unavailable' : mapReady ? 'ready' : 'loading'}
         onKeyDown={(event) => {
-          if (event.key !== 'Escape' || directoryOpen || choices || travelOpen || backupOpen) return;
+          if (event.key !== 'Escape' || directoryOpen || choices || travelOpen || backupOpen || trailsOpen) return;
           if (layerMenu) {
             setLayerMenu(false);
             layerTrigger.current?.focus();
@@ -236,6 +278,10 @@ export default function App() {
               setDirectoryOpen(true);
             }}>
             <List size={18} aria-hidden="true" /><span>Directory</span>
+          </button>
+          <button type="button" ref={trailsTrigger} className={styles.trailsButton} aria-label="Take a trail"
+            onClick={() => setTrailsOpen(true)}>
+            <RouteIcon size={18} aria-hidden="true" /><span>Take a trail</span>
           </button>
           <button type="button" className={`iconButton ${styles.backupButton}`} aria-label="Journal backups"
             title="Journal backups" onClick={() => setBackupOpen(true)}>
@@ -280,9 +326,26 @@ export default function App() {
           <p>The country directory could not load.</p>
           <button type="button" onClick={retryCountries}>Retry directory</button>
         </div>}
+        {reading && !selected && cityStatus === 'error' && <div className="catalogueError" role="alert">
+          <p>{reading.stop.name} could not load.</p>
+          <button type="button" onClick={retryCities}>Retry trail stop</button>
+        </div>}
 
         {selected && <PlacePanel key={selected.id} place={selected} countries={countries} nearby={nearby} cities={localCities}
           cityStatus={cityStatus} size={sheet} panelRef={panel} scrollRef={panelScroll} headingRef={heading}
+          story={<>
+            {reading && <TrailNavigator trail={reading.trail} step={reading.step} onGo={openTrail} onFinish={() => leaveTrail(true)} />}
+            {featured && <Suspense fallback={null}><EditorialProfile placeId={selected.id} /></Suspense>}
+          </>}
+          trailAction={reading ? <button type="button" className={styles.resumeEntry} onClick={() => leaveTrail(false)}>
+            <Pause size={16} aria-hidden="true" /> Pause trail
+          </button> : route.resume ? <button type="button" className={styles.resumeEntry}
+            onClick={() => { if (route.resume) openTrail(route.resume); }}>
+            <RouteIcon size={16} aria-hidden="true" /> Resume trail
+          </button> : featured ? <button type="button" className={styles.resumeEntry}
+            onClick={() => openTrail(featured)}>
+            <RouteIcon size={16} aria-hidden="true" /> Read trail
+          </button> : undefined}
           journalAction={<button type="button" className={styles.journalEntry}
             aria-label={journal.snapshot ? `Open travel journal · ${statusLabel(placeJournal)}` : 'Open travel journal'}
             onClick={() => setTravelOpen(true)}>
@@ -323,6 +386,8 @@ export default function App() {
         {!travelOpen && !backupOpen && journal.feedback && <JournalFeedback feedback={journal.feedback}
           floating onUndo={() => void journal.undo()} onDismiss={() => journal.notify(undefined)} />}
         <Suspense fallback={null}>
+          {trailsOpen && <TrailPicker resume={route.trail ?? route.resume}
+            onStart={openTrail} onClose={() => setTrailsOpen(false)} />}
           {travelOpen && selected && <TravelDialog key={selected.id} place={selected} journal={placeJournal}
             ready={Boolean(journal.repository)} unavailable={journal.unavailable} feedback={journal.feedback}
             onEdit={(edit) => journal.edit(selected.id, edit)} onUndo={() => void journal.undo()}

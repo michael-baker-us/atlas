@@ -1,0 +1,56 @@
+{
+  "city-1159151273": {
+    "heading": "A tower on the Tagus",
+    "fact": "Belém Tower was built in the early 1500s on the Tagus to help defend the entrance to Lisbon’s port.",
+    "source": { "label": "UNESCO World Heritage Centre", "url": "https://whc.unesco.org/en/list/263/" },
+    "photo": "lisbon"
+  },
+  "city-1159147945": {
+    "heading": "A city above its harbor",
+    "fact": "On Madeira’s south coast, Funchal rises from a bay up the mountainside behind its port.",
+    "source": { "label": "Visit Madeira", "url": "https://visitmadeira.com/en/what-to-do/experiencing-the-city-of-funchal/exploring-the-city/viewpoints-in-funchal/lombo-da-quinta-viewpoint/" },
+    "photo": "funchal"
+  },
+  "city-1159149431": {
+    "heading": "From the quay to the square",
+    "fact": "Ponta Delgada’s three-arched city gates once stood by the quay and were moved to Gonçalo Velho Cabral Square.",
+    "source": { "label": "Visit Azores", "url": "https://www.visitazores.com/en/explore/portas-da-cidade" },
+    "photo": "ponta-delgada"
+  },
+  "city-1159149967": {
+    "heading": "The former imperial residence",
+    "fact": "Kyoto’s Imperial Palace was home to Japan’s imperial family until the capital moved to Tokyo in 1868.",
+    "source": { "label": "Japan National Tourism Organization", "url": "https://www.japan.travel/en/spot/1168/" },
+    "photo": "kyoto"
+  },
+  "city-1159151537": {
+    "heading": "Theaters along the river",
+    "fact": "Ōsaka’s Dōtonbori riverfront was a theater district by the seventeenth century and remains an entertainment district today.",
+    "source": { "label": "Japan National Tourism Organization", "url": "https://www.japan.travel/en/spot/2207/" },
+    "photo": "osaka"
+  },
+  "city-1159147165": {
+    "heading": "Between the bay and the mountains",
+    "fact": "The Rokkō range rises behind Kōbe and overlooks Osaka Bay.",
+    "source": { "label": "National Parks of Japan", "url": "https://www.japan.travel/national-parks/plan-your-visit/guides-and-stories/national-park-in-a-city-mt-rokko/" },
+    "photo": "kobe"
+  },
+  "city-1159150847": {
+    "heading": "A capital on volcanic slopes",
+    "fact": "Quito spreads along the slopes of Pichincha, bounded by the hills of El Panecillo and Ichimbía.",
+    "source": { "label": "UNESCO World Heritage Centre", "url": "https://whc.unesco.org/en/list/2/" },
+    "photo": "quito"
+  },
+  "city-1159149829": {
+    "heading": "A street grid in an Andean valley",
+    "fact": "Cuenca’s historic center follows a formal street plan in a valley surrounded by the southern Ecuadorian Andes.",
+    "source": { "label": "UNESCO World Heritage Centre", "url": "https://whc.unesco.org/en/list/863/" },
+    "photo": "cuenca"
+  },
+  "city-1159150611": {
+    "heading": "The streets of an Inca capital",
+    "fact": "Cusco preserves parts of the Inca capital’s street plan alongside colonial-era buildings and churches.",
+    "source": { "label": "UNESCO World Heritage Centre", "url": "https://whc.unesco.org/en/list/273/" },
+    "photo": "cusco"
+  }
+}

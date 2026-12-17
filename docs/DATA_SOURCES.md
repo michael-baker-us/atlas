@@ -18,6 +18,16 @@ The checked-in [city review rules](../data/city-review.json) reconcile South Sud
 
 The compact city snapshot is separate from the first map load. A missing or malformed file leaves country search available. Nearby distances refer to published label or city points and use great-circle distance. They provide geographic context for exploration.
 
+## M4 trails and photography
+
+The [trail index](../data/trails.json) references nine existing city IDs. The [featured profiles](../data/profiles.json) contain one original factual sentence per stop with its primary source. The first profiles cite the UNESCO World Heritage Centre, Visit Madeira, Visit Azores, Japan National Tourism Organization and National Parks of Japan. Reviewed on 16 December 2026.
+
+The [photograph manifest](../data/photographs.json) records the creator, per-file Commons page and revision, Creative Commons license, reviewed image URL, checksum and WebP variants. Atlas credits each creator and links to the source and license beside the photograph. Resized ShareAlike photographs keep their source license. The photographic licenses apply to the images.
+
+Photography is versioned and served locally in 480 px and 960 px variants. The ordinary map load and trail picker do not fetch photos. The profile retains its fact, source and map when a photograph fails or is unavailable.
+
+To reproduce the variants, use Pillow 13.0.0 with libwebp 1.6.0 and run `python3 scripts/build-photos.py`. For an offline build, pass `--input DIRECTORY` with the exact reviewed input JPEGs named for the manifest keys. The task verifies the input and output checksums before writing assets. The Vite build uses the checked-in WebP files.
+
 ## Source selection
 
 - **Boundaries and labels.** [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/) is [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Credit it voluntarily. It generalizes borders and defaults to de facto control. Use its disputed line classifications where available, explain the viewpoint in Map information and review ambiguous cases. Never use these polygons for legal or navigational precision.

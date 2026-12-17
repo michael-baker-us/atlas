@@ -1,0 +1,93 @@
+.picker {
+  width: min(33rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(.85rem, 4vw, 1.4rem);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 60px #020911a3;
+}
+.picker::backdrop { background: #040a12ad; }
+.pickerHeader { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.pickerHeader h2 { margin: 0; font: 400 clamp(1.8rem, 6vw, 2.5rem)/1.06 var(--serif); }
+.trailList { margin: .65rem 0 0; padding: 0; list-style: none; }
+.trailList li + li { border-top: 1px solid var(--border); }
+.trailList button, .resumeCard {
+  width: 100%;
+  min-height: 44px;
+  padding: .85rem .5rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: .5rem;
+  text-align: left;
+}
+.trailList button span, .trailList strong { display: block; }
+.trailList strong { margin: .25rem 0; font: 400 clamp(1.25rem, 4vw, 1.55rem)/1.1 var(--serif); }
+.trailList small, .resumeCard small { display: block; font-size: .78rem; color: var(--secondary); }
+.trailList button > span > span { color: var(--secondary); font-size: .85rem; }
+.trailList svg, .resumeCard svg { color: var(--accent); }
+.resumeCard { grid-template-columns: auto 1fr auto; margin-top: .65rem; padding: .55rem .65rem; background: #152c37; }
+.resumeCard strong { display: block; font-size: .88rem; font-weight: 600; }
+
+.navigator {
+  z-index: 1;
+  position: sticky;
+  top: 0;
+  padding: .5rem 0 .65rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.trailContext { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .45rem; font-size: .86rem; }
+.trailContext svg { flex: none; color: var(--accent); }
+.trailContext small { margin-left: auto; color: var(--secondary); font-size: .75rem; white-space: nowrap; }
+.stepActions { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .55rem; }
+.stepButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  gap: .4rem;
+  padding: .3rem .45rem;
+  background: #162b37;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+.stepButton svg { flex: none; color: var(--accent); }
+.stepButton:disabled { opacity: .55; cursor: default; }
+
+.profile { padding: .8rem 0; }
+.profile h3 { font: 400 clamp(1.25rem, 4vw, 1.65rem)/1.16 var(--serif); margin: .2rem 0 .55rem; }
+.profile p { margin: .1rem 0 .35rem; font-size: .935rem; line-height: 1.55; }
+.profile .source { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .8rem; }
+.profile .source svg { flex: none; }
+.photo { margin: 0 0 .65rem; }
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 7px;
+  background: var(--ocean);
+}
+.photo[data-photo-layout="panorama"] img { aspect-ratio: 2.55; }
+.photo figcaption { padding-top: .35rem; color: var(--secondary); font-size: .83rem; }
+.photo figcaption small { display: block; overflow-wrap: anywhere; font-size: .75rem; }
+.photo figcaption a { display: inline-block; padding-block: .3rem; }
+
+@media (max-height: 580px) {
+  .navigator { position: static; }
+}
+
+@media (max-width: 359px) {
+  .stepActions { grid-template-columns: 44px minmax(0, 1fr); }
+  .previousText { display: none; }
+}

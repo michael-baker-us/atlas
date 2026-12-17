@@ -19,6 +19,8 @@ interface Props {
   scrollRef: Ref<HTMLDivElement>;
   headingRef: Ref<HTMLHeadingElement>;
   journalAction?: ReactNode;
+  story?: ReactNode;
+  trailAction?: ReactNode;
   canGoBack: boolean;
   onBack: () => void;
   onClose: () => void;
@@ -30,7 +32,7 @@ interface Props {
 
 export default function PlacePanel({
   place, countries, nearby, cities, cityStatus, size, panelRef, scrollRef,
-  headingRef, journalAction, canGoBack, onBack, onClose, onSize, onFrame, onPick, onRetry,
+  headingRef, journalAction, story, trailAction, canGoBack, onBack, onClose, onSize, onFrame, onPick, onRetry,
 }: Props) {
   const dragStart = useRef<number>(null);
   const sizeKeys: SheetSize[] = ['peek', 'half', 'full'];
@@ -70,9 +72,10 @@ export default function PlacePanel({
         {onFrame && <button className="iconButton" aria-label="Frame on map" title="Frame on map"
           onClick={onFrame}><Crosshair size={18} /></button>}
       </div>
-      {journalAction}
+      <div className={styles.panelEntries}>{journalAction}{trailAction}</div>
     </div>
     <div className={styles.panelBody} ref={scrollRef} data-testid="place-panel-scroll">
+      {story}
       {parent && <section>
         <h3>Country or territory</h3>
         <button className={styles.placeLink} onClick={() => onPick(parent)}>{parent.name}<ArrowRight size={16} /></button>

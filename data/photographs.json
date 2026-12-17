@@ -1,0 +1,254 @@
+{
+  "lisbon": {
+    "title": "Belém Tower - Lisbon.jpg",
+    "caption": "Belém Tower from the Tagus",
+    "alt": "A pale stone tower seen from the Tagus under a clear blue sky.",
+    "author": "Andriyposka",
+    "source": "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_Tower_-_Lisbon.jpg",
+    "revision": 1000516559,
+    "sourceRevision": "https://commons.wikimedia.org/w/index.php?title=File%3ABel%C3%A9m+Tower+-+Lisbon.jpg&oldid=1000516559",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "inputUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Bel%C3%A9m_Tower_-_Lisbon.jpg",
+    "inputSha256": "52404a82f4ce0bde42ed3e4066de94ec114854a6adc3160cf6112cff249116e9",
+    "reviewedOn": "2026-12-16",
+    "modifications": "Resized and re-encoded as WebP. Display may crop the image.",
+    "layout": "standard",
+    "variants": {
+      "480": {
+        "height": 360,
+        "sha256": "df170f078b60d2fe6cbc5bfa8301786eb2c231dd0f3b1bfc85218231e38614e2",
+        "bytes": 15882
+      },
+      "960": {
+        "height": 720,
+        "sha256": "36bdd648e19370c9ad09a1160527ef3db2d435e51463073c745ade243485a79f",
+        "bytes": 59310
+      }
+    }
+  },
+  "funchal": {
+    "title": "Panoramic view of Funchal and its bay. Portugal, Autonomous Region of Madeira, Southwestern Europe.jpg",
+    "caption": "Funchal and its bay",
+    "alt": "Terracotta rooftops descend toward Funchal’s bay on Madeira.",
+    "author": "Mstyslav Chernov",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Funchal_and_its_bay._Portugal,_Autonomous_Region_of_Madeira,_Southwestern_Europe.jpg",
+    "revision": 1225970240,
+    "sourceRevision": "https://commons.wikimedia.org/w/index.php?title=File%3APanoramic+view+of+Funchal+and+its+bay.+Portugal%2C+Autonomous+Region+of+Madeira%2C+Southwestern+Europe.jpg&oldid=1225970240",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "inputUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Panoramic_view_of_Funchal_and_its_bay._Portugal%2C_Autonomous_Region_of_Madeira%2C_Southwestern_Europe.jpg",
+    "inputSha256": "1ee6675064b084bec9224a5ffee41a31a880b1fb70a3c009df1b21b2b0c3c596",
+    "reviewedOn": "2026-12-16",
+    "modifications": "Resized and re-encoded as WebP. Display may crop the image.",
+    "layout": "panorama",
+    "variants": {
+      "480": {
+        "height": 133,
+        "sha256": "f772434aef5aa07657e72fc801f5e8fe6dd15d3354532196937522c94979662f",
+        "bytes": 16024
+      },
+      "960": {
+        "height": 267,
+        "sha256": "880cebd2b8adcd3ad38368e7aa83818d77a8d61199c657c4cb5717fb487525bb",
+        "bytes": 58194
+      }
+    }
+  },
+  "ponta-delgada": {
+    "title": "Portas da Cidade de Ponta Delgada (Portugal).jpg",
+    "caption": "The Portas da Cidade after dark",
+    "alt": "Three illuminated stone arches stand under a deep blue sky.",
+    "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "source": "https://commons.wikimedia.org/wiki/File:Portas_da_Cidade_de_Ponta_Delgada_(Portugal).jpg",
+    "revision": 978491905,
+    "sourceRevision": "https://commons.wikimedia.org/w/index.php?title=File%3APortas+da+Cidade+de+Ponta+Delgada+%28Portugal%29.jpg&oldid=978491905",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "inputUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Portas_da_Cidade_de_Ponta_Delgada_%28Portugal%29.jpg",
+    "inputSha256": "19b82ec7893bece87a832b6e3b693032b5669ebeaddbf7fe774376a84df6317e",
+    "reviewedOn": "2026-12-16",
+    "modifications": "Resized and re-encoded as WebP. Display may crop the image.",
+    "layout": "standard",
+    "variants": {
+      "480": {
+        "height": 360,
+        "sha256": "063cf13624c1a6c9d80533f129c6c563edd981c44717f6862cff9c1328da666f",
+        "bytes": 20890
+      },
+      "960": {
+        "height": 719,
+        "sha256": "2abf3f898f83e99f4c884f19295ef600d37371374ac9466588df198a1736e8e8",
+        "bytes": 77076
+      }
+    }
+  },
+  "kyoto": {
+    "title": "Kyoto, palazzo imperiale, padiglione shishinden, 02.jpg",
+    "caption": "Shishinden hall at Kyoto Imperial Palace",
+    "alt": "A broad tiled roof and dark wooden columns face an open gravel courtyard.",
+    "author": "Sailko",
+    "source": "https://commons.wikimedia.org/wiki/File:Kyoto,_palazzo_imperiale,_padiglione_shishinden,_02.jpg",
+    "revision": 1015416246,
+    "sourceRevision": "https://commons.wikimedia.org/w/index.php?title=File%3AKyoto%2C+palazzo+imperiale%2C+padiglione+shishinden%2C+02.jpg&oldid=1015416246",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "inputUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Kyoto%2C_palazzo_imperiale%2C_padiglione_shishinden%2C_02.jpg",
+    "inputSha256": "76617fb9c2cac997b3dcfe79419cc88f8acb0d31f7bf4698079d5eb6b689e518",
+    "reviewedOn": "2026-12-16",
+    "modifications": "Resized and re-encoded as WebP. Display may crop the image.",
+    "layout": "standard",
+    "variants": {
+      "480": {
+        "height": 320,
+        "sha256": "b8bd6158429d7a483bc4d87865421028e2e5d4215658d16086164ea5a4c37356",
+        "bytes": 16534
+      },
+      "960": {
+        "height": 640,
+        "sha256": "66732012d249d8d65a82660b8c0bf2e1a0d7ed3d37e94c4c881651ebef0d39b4",
+        "bytes": 99232
+      }
+    }
+  },
+  "osaka": {
+    "title": "Dōtonbori canal at sunset, in Osaka; October 2018.jpg",
+    "caption": "Dōtonbori at dusk",
+    "alt": "Buildings with illuminated signs line both sides of the Dōtonbori waterway.",
+    "author": "blieusong",
+    "source": "https://commons.wikimedia.org/wiki/File:D%C5%8Dtonbori_canal_at_sunset,_in_Osaka;_October_2018.jpg",
+    "revision": 1153678044,
+    "sourceRevision": "https://commons.wikimedia.org/w/index.php?title=File%3AD%C5%8Dtonbori+canal+at+sunset%2C+in+Osaka%3B+October+2018.jpg&oldid=1153678044",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "inputUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/D%C5%8Dtonbori_canal_at_sunset%2C_in_Osaka%3B_October_2018.jpg/960px-D%C5%8Dtonbori_canal_at_sunset%2C_in_Osaka%3B_October_2018.jpg",
+    "inputSha256": "a5bcd7d469e1b7fc63549c55059836e7e87e813e7b535966ea05e3b1f755bde1",
+    "reviewedOn": "2026-12-16",
+    "modifications": "Resized and re-encoded as WebP. Display may crop the image.",
+    "layout": "standard",
+    "variants": {
+      "480": {
+        "height": 320,
+        "sha256": "ca86150f5a8febceedd8e4541b5c26cbd8e0fcdefdca268bcf268ed6f0f9404d",
+        "bytes": 31878
+      },
+      "960": {
+        "height": 640,
+        "sha256": "4657e1a685f06008f100ad8f923b676637c5a0487d380781f2befdfba5db6fb4",
+        "bytes": 128834
+      }
+    }
+  },
+  "kobe": {
+    "title": "Kobe harbor walk01s3200.jpg",
+    "caption": "Harborland on Kōbe’s waterfront",
+    "alt": "An open waterfront promenade leads past a Ferris wheel and out toward the harbor.",
+    "author": "663highland",
+    "source": "https://commons.wikimedia.org/wiki/File:Kobe_harbor_walk01s3200.jpg",
+    "revision": 1241664023,
+    "sourceRevision": "https://commons.wikimedia.org/w/index.php?title=File%3AKobe+harbor+walk01s3200.jpg&oldid=1241664023",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "inputUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Kobe_harbor_walk01s3200.jpg",
+    "inputSha256": "2e08c76a81139b858663dddbdc4985a8638a40c0304859c3c4f9efb1f941741f",
+    "reviewedOn": "2026-12-16",
+    "modifications": "Resized and re-encoded as WebP. Display may crop the image.",
+    "layout": "standard",
+    "variants": {
+      "480": {
+        "height": 321,
+        "sha256": "3a1b89a5a885bb228f41dc9a5e80fb7c77c51d892b9cfead640d1769fd12f774",
+        "bytes": 19486
+      },
+      "960": {
+        "height": 643,
+        "sha256": "c44c3e46a6d23c47527b66b5091b78ff2ccc8ee5d508521df3102689e1f66b0e",
+        "bytes": 87848
+      }
+    }
+  },
+  "quito": {
+    "title": "Historic Center of Quito, (a Panoramic view of the El Panecillo in Quito) UNESCO World Cultural Heritage Site.jpg",
+    "caption": "The hillside of El Panecillo",
+    "alt": "Low buildings and tiled roofs rise across a green hillside in Quito.",
+    "author": "David Adam Kess",
+    "source": "https://commons.wikimedia.org/wiki/File:Historic_Center_of_Quito,_(a_Panoramic_view_of_the_El_Panecillo_in_Quito)_UNESCO_World_Cultural_Heritage_Site.jpg",
+    "revision": 1028728173,
+    "sourceRevision": "https://commons.wikimedia.org/w/index.php?title=File%3AHistoric+Center+of+Quito%2C+%28a+Panoramic+view+of+the+El+Panecillo+in+Quito%29+UNESCO+World+Cultural+Heritage+Site.jpg&oldid=1028728173",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "inputUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Historic_Center_of_Quito%2C_%28a_Panoramic_view_of_the_El_Panecillo_in_Quito%29_UNESCO_World_Cultural_Heritage_Site.jpg/960px-Historic_Center_of_Quito%2C_%28a_Panoramic_view_of_the_El_Panecillo_in_Quito%29_UNESCO_World_Cultural_Heritage_Site.jpg",
+    "inputSha256": "3a81f7aa31acea63f8cdf5f5211a9af740eb59e1d8ba5173940785843b7eb97d",
+    "reviewedOn": "2026-12-16",
+    "modifications": "Resized and re-encoded as WebP. Display may crop the image.",
+    "layout": "standard",
+    "variants": {
+      "480": {
+        "height": 360,
+        "sha256": "7a03d2a136628e1aec77026500adec4dc65374b27533a81f74b79877650416a2",
+        "bytes": 49176
+      },
+      "960": {
+        "height": 720,
+        "sha256": "022a06f2017bfeace8240fdbf5183ab4a20bc2e4dd4f7c5db248344b4867dca4",
+        "bytes": 211028
+      }
+    }
+  },
+  "cuenca": {
+    "title": "Vista de Cuenca desde la catedral.jpg",
+    "caption": "Cuenca from the cathedral",
+    "alt": "Tiled rooftops and church towers fill a valley beneath cloud-covered mountains.",
+    "author": "Natalia Cartolini",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_de_Cuenca_desde_la_catedral.jpg",
+    "revision": 1035802822,
+    "sourceRevision": "https://commons.wikimedia.org/w/index.php?title=File%3AVista+de+Cuenca+desde+la+catedral.jpg&oldid=1035802822",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "inputUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Vista_de_Cuenca_desde_la_catedral.jpg",
+    "inputSha256": "260f4632b6c6fc87d8da54d4a99c79220f1031f64ba5258ad79046119c0385a3",
+    "reviewedOn": "2026-12-16",
+    "modifications": "Resized and re-encoded as WebP. Display may crop the image.",
+    "layout": "standard",
+    "variants": {
+      "480": {
+        "height": 320,
+        "sha256": "6b483df31cbdaac315d475d5a5a7e29267ef00cd648d9629fee3f232b874b6c9",
+        "bytes": 24896
+      },
+      "960": {
+        "height": 640,
+        "sha256": "cf6383445a5c029c226f00435590c480107f400c6fb8753efb65baa8a45ef268",
+        "bytes": 105810
+      }
+    }
+  },
+  "cusco": {
+    "title": "Plaza de armas de Cusco.jpg",
+    "caption": "Plaza de Armas at night",
+    "alt": "The brightly lit plaza sits amid the darker streets of Cusco.",
+    "author": "Angel Joaquín Olivera Zuniga",
+    "source": "https://commons.wikimedia.org/wiki/File:Plaza_de_armas_de_Cusco.jpg",
+    "revision": 1181508033,
+    "sourceRevision": "https://commons.wikimedia.org/w/index.php?title=File%3APlaza+de+armas+de+Cusco.jpg&oldid=1181508033",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "inputUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Plaza_de_armas_de_Cusco.jpg/960px-Plaza_de_armas_de_Cusco.jpg",
+    "inputSha256": "69c0208ff139ce93d2f08c4348aeaac78e8c879461e334f7b994ff500cccb7e3",
+    "reviewedOn": "2026-12-16",
+    "modifications": "Resized and re-encoded as WebP. Display may crop the image.",
+    "layout": "standard",
+    "variants": {
+      "480": {
+        "height": 320,
+        "sha256": "4323f3dce09f70a9be11a401923a31ac29b4ec698d87111e9744ddd78776de2b",
+        "bytes": 34514
+      },
+      "960": {
+        "height": 640,
+        "sha256": "80055d68b3e8dd6b99fa34519bd45e9e9fab98022e797aa2c2864ff168774b43",
+        "bytes": 127008
+      }
+    }
+  }
+}

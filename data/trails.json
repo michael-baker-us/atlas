@@ -1,0 +1,35 @@
+[
+  {
+    "id": "atlantic",
+    "title": "Follow the Atlantic",
+    "region": "Portugal and the Atlantic islands",
+    "description": "Trace Portugal’s waterfronts from the Tagus to Madeira and the Azores.",
+    "stops": [
+      { "placeId": "city-1159151273", "name": "Lisbon" },
+      { "placeId": "city-1159147945", "name": "Funchal" },
+      { "placeId": "city-1159149431", "name": "Ponta Delgada" }
+    ]
+  },
+  {
+    "id": "kansai",
+    "title": "From Kyoto to Osaka Bay",
+    "region": "Kansai, Japan",
+    "description": "Follow an imperial city, an entertainment district and a harbor to the bay.",
+    "stops": [
+      { "placeId": "city-1159149967", "name": "Kyoto" },
+      { "placeId": "city-1159151537", "name": "Ōsaka" },
+      { "placeId": "city-1159147165", "name": "Kōbe" }
+    ]
+  },
+  {
+    "id": "andes",
+    "title": "Three cities in the Andes",
+    "region": "Ecuador and Peru",
+    "description": "Explore how streets and plazas take shape in three mountain cities.",
+    "stops": [
+      { "placeId": "city-1159150847", "name": "Quito" },
+      { "placeId": "city-1159149829", "name": "Cuenca" },
+      { "placeId": "city-1159150611", "name": "Cusco" }
+    ]
+  }
+]

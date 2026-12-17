@@ -86,6 +86,13 @@ Pages projects under the same host can [share an origin](https://developer.mozil
 - The trail picker uses the index alone. Featured profiles and photo credit metadata load separately when a featured place opens. The browser requests one local WebP size for the current story. A failed photo leaves the sourced text and trail controls available.
 - The trail navigator remains inside the existing place panel. It advances only when the reader acts. The same place ID addresses the destination, its journal records and its map feature. Saving a trail stop uses the M3 transaction path without introducing trail-specific journal records.
 
+## M5 personal collections implementation
+
+- My Travels and Bucket List derive their lists and summaries from the live journal snapshot and public catalogue. The versioned checklist is a separate Atlas ID crosswalk. A visit to a city in a checklist country contributes to that country's total, while the map colors only places with their own visits. Unknown place IDs stay visible in the relevant list and preserve their records for export. Collections use the existing journal and backup schemas.
+- Country coverage uses the full journal. History filters act on recorded place types and visit dates, with explicit groups for unknown dates and expandable revisits. Bucket List groups saved wishes by priority, with a separate symbol for wishes to return. Its filters act on the exact place saved.
+- The `#/travels` and `#/bucket-list` routes keep the map mounted. History entries carry filters, checklist disclosure, map scope, compact sheet state, scroll position and camera. Both panels are in the initial application bundle so the shell can restore focus and scroll when a collection opens. The performance measurements include this cost.
+- Show on map projects the filtered records into the personal overlay and frames their resolved coordinates using the space outside the panel. It uses the shortest enclosing longitude span across the antimeridian. Returning to Explore restores the ordinary overlay, and collection lists remain usable through the directory fallback.
+
 ## Future accounts and publishing
 
 Later, keep anonymous use intact. Introduce opt-in accounts behind the repository interface, with explicit local import, per-user authorization, record revisions, deletion markers and conflict review for competing notes. Publish only a separate allowlisted snapshot with preview and revocation. Never expose raw backups. Review photo storage, metadata removal, access controls and bandwidth costs before uploads.

@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "reviewedOn": "2026-12-16",
+  "sources": {
+    "membership": "https://digitallibrary.un.org/record/4082085",
+    "observers": "https://research.un.org/en/unmembers/observers",
+    "geography": "https://unstats.un.org/unsd/methodology/m49/#geo-regions"
+  },
+  "regions": {
+    "Africa": ["dza", "ago", "ben", "bwa", "bfa", "bdi", "cpv", "cmr", "caf", "tcd", "com", "cod", "dji", "egy", "gnq", "eri", "swz", "eth", "gab", "gmb", "gha", "gin", "gnb", "civ", "ken", "lso", "lbr", "lby", "mdg", "mwi", "mli", "mrt", "mus", "mar", "moz", "nam", "ner", "nga", "cog", "rwa", "sen", "syc", "sle", "som", "zaf", "sds", "sdn", "stp", "tgo", "tun", "uga", "tza", "zmb", "zwe"],
+    "Asia": ["afg", "arm", "aze", "bhr", "bgd", "btn", "brn", "khm", "chn", "cyp", "tls", "geo", "ind", "idn", "irn", "irq", "isr", "jpn", "jor", "kaz", "kwt", "kgz", "lao", "lbn", "mys", "mdv", "mng", "mmr", "npl", "prk", "omn", "pak", "psx", "phl", "qat", "sau", "sgp", "kor", "lka", "syr", "tjk", "tha", "tur", "tkm", "are", "uzb", "vnm", "yem"],
+    "Europe": ["alb", "and", "aut", "blr", "bel", "bih", "bgr", "hrv", "cze", "dnk", "est", "fin", "fra", "deu", "grc", "hun", "isl", "irl", "ita", "lva", "lie", "ltu", "lux", "mlt", "mda", "mco", "mne", "nld", "mkd", "nor", "pol", "prt", "srb", "rou", "rus", "smr", "svk", "svn", "esp", "swe", "che", "ukr", "gbr", "vat"],
+    "Oceania": ["aus", "fsm", "fji", "kir", "mhl", "nru", "nzl", "plw", "png", "wsm", "slb", "ton", "tuv", "vut"],
+    "South America": ["arg", "bol", "bra", "chl", "col", "ecu", "guy", "pry", "per", "sur", "ury", "ven"],
+    "North America": ["atg", "brb", "blz", "can", "cri", "cub", "dma", "dom", "slv", "grd", "gtm", "hti", "hnd", "jam", "mex", "nic", "pan", "kna", "lca", "vct", "bhs", "tto", "usa"]
+  }
+}

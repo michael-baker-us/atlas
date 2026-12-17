@@ -66,7 +66,7 @@ test('Monaco has a touch target separate from the surrounding country', async ({
     expect(sheet).not.toBeNull();
     await page.getByRole('button', { name: 'Close place details' }).tap();
     // The small Monaco bounds are centered in the viewport after the sheet's inset.
-    const y = Math.round((844 + 132 - sheet!.height - 50) / 2);
+    const y = Math.round((132 + sheet!.y - 10) / 2);
     await page.locator('.maplibregl-canvas').tap({ position: { x: 198, y } });
     await expect(page.getByRole('heading', { name: 'Monaco', exact: true })).toBeVisible();
     await expect(page.getByRole('dialog')).toHaveCount(0);

@@ -66,9 +66,13 @@ Treat disputed boundaries and name changes as review items. Preserve destination
 
 ## What counts as a country
 
-Use a visible, versioned **195-entry country checklist** based on the [193 UN members and two observer states](https://www.un.org/en/model-united-nations/un-glance). Explain the Holy See and Vatican City mapping in the catalogue. Show other destinations, including separately mapped territories, in a distinct list. They remain searchable, saveable and visitable. The checklist is a travel convention and carries no position on sovereignty.
+Atlas ships a visible, versioned [195-entry country checklist](../data/country-checklist.json), reviewed on 16 December 2026. It maps 193 UN members and two observer states to existing Atlas IDs. The Holy See maps to `vat`, displayed as Vatican City. The State of Palestine maps to `psx`. The current UN member code `SSD` maps to the existing South Sudan ID `sds`. The checklist is a travel convention and carries no position on sovereignty. [UN member-state dataset](https://digitallibrary.un.org/record/4082085) · [UN observer states](https://research.un.org/en/unmembers/observers)
 
-The number of polygons in a map file never defines the denominator. Document each checklist entry's parent relationships, continent assignment and any geographic exceptions. Review transcontinental cases, separately mapped territories and Antarctica explicitly. [Product counting rules](PRODUCT.md#counting-visits) govern how a visit affects totals.
+Membership was checked against the UN Dag Hammarskjöld Library's 17 August 2026 version 6 release. The reference CSV had SHA-256 `cc835100433a415a7c70b4a5d6f456fd22745bd6735eeb7fac577712a77c3c4d`. The Library credits the United Nations and lists non-commercial reuse with attribution. Atlas keeps its reviewed Atlas ID crosswalk in the repository. [UN digital library catalogue and rights](https://digitallibrary.un.org/record/4082085)
+
+Atlas follows UN M49 geographic assignments and splits the Americas into South America and North America. North America includes Northern America, Central America and the Caribbean. Russia is in Europe. Cyprus, Türkiye, Armenia, Azerbaijan, Georgia and Kazakhstan are in Asia. Egypt, Mauritius and Seychelles are in Africa, and the Maldives is in Asia. The checklist covers 54 in Africa, 48 in Asia, 44 in Europe, 23 in North America, 12 in South America and 14 in Oceania. [UN M49 geographic regions](https://unstats.un.org/unsd/methodology/m49/#geo-regions)
+
+The map catalogue also includes destinations outside the checklist, such as Greenland, Antarctica, Taiwan, Kosovo, Cook Islands and Niue. Visits to those destinations appear under Other places. City visits use the existing catalogue parent, so a visit to a city whose parent is Greenland counts toward Greenland. [Product counting rules](PRODUCT.md#counting-visits)
 
 ## Refresh and release procedure
 

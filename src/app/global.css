@@ -169,3 +169,7 @@ a { color: var(--accent); }
   .intro p { display: none; }
   .mapNotice { top: 52%; }
 }
+
+@media (min-width: 760px) {
+  .intro { top: calc(max(var(--gutter), env(safe-area-inset-top)) + 7rem); }
+}

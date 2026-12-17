@@ -213,10 +213,17 @@
   .backupButton { grid-column: 4; grid-row: 1; }
   .mapTools { top: calc(max(var(--gutter), env(safe-area-inset-top)) + 6.45rem); left: auto; right: var(--gutter); bottom: auto; }
   .layerMenu { bottom: auto; top: 2.2rem; left: auto; right: 3.4rem; }
+  [data-view]:not([data-view="explore"]) .mapTools { display: flex; gap: .4rem; }
+  [data-view]:not([data-view="explore"]) .mapTools:has(fieldset) { z-index: 5; }
+  [data-view]:not([data-view="explore"]) .mapTools :global(.zoomTools) { display: flex; }
+  [data-view]:not([data-view="explore"]) .mapTools :global(.zoomTools) button + button {
+    border-top: 0; border-left: 1px solid var(--border); border-radius: 0 7px 7px 0;
+  }
+  [data-view]:not([data-view="explore"]) .layerMenu { top: calc(100% + .4rem); right: 0; }
   .panel {
     top: auto;
     inset-inline: var(--gutter);
-    bottom: calc(max(.35rem, env(safe-area-inset-bottom)) + 2.2rem);
+    bottom: calc(max(.35rem, env(safe-area-inset-bottom)) + 5.25rem);
     width: auto;
     max-height: min(53dvh, calc(100% - 10rem));
   }

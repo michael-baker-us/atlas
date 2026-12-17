@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-**Current status · M4 implemented.** The three discovery trails and sourced profiles pass desktop and touch-emulated checks. Formative sessions, physical-phone testing and manual screen-reader checks remain open.
+**Current status · M5 implemented.** My Travels and Bucket List work with the local journal, reviewed country checklist and map. Formative sessions, physical-phone testing and manual screen-reader checks remain open.
 
 Each milestone ends in a working demonstration with its own acceptance test. **Stop after M2 for a map review.** Defer journal and editorial expansion until exploring the empty world feels satisfying on a phone and a laptop.
 
@@ -130,6 +130,21 @@ Verified on 16 December 2026 from a local production build. Lint, the TypeScript
 **Accept when** two Lisbon visits, one Porto visit and a direct Portugal visit yield two cities and one country. Removing the direct visit still leaves Portugal counted. A saved city does not imply a country wish. A territory appears separately. Every summary links back to the relevant places.
 
 **Test** these examples as unit fixtures, then verify empty lists, filters, revisits, return wishes, deleting the last visit, unknown dates and totals after restore in a browser.
+
+### M5 verification
+
+Verified on 17 December 2026 from a local production build. Lint, the TypeScript and Vite build, 24 unit and data tests, 26 Chromium browser tests and the desktop performance run passed.
+
+| Check | Result |
+| --- | --- |
+| Country coverage | A restored journal with two Lisbon visits, a Porto visit, a direct Portugal visit and a Greenland visit yielded one checklist country, two cities and one other place. Removing the direct Portugal visit preserved the country total and its links to Lisbon and Porto. A separate last-visit test returned the total to zero. |
+| History and wishes | History filters retain dated and undated visits and show distinct places in each year with individual memories. Bucket List keeps Dream first, shows return wishes and applies place type and priority filters. A Lisbon wish stays attached to Lisbon. |
+| Navigation and fallback | Browser Back restored filters, camera and map scope after opening a place. The mobile map scope kept layer controls reachable and reopened the list with its filters. Empty collections, local search and automated axe checks passed at 320 CSS px with WebGL disabled. Desktop and touch-emulated layouts were reviewed at 1440, 390 and 320 CSS px. A WebKit 27.2 iPhone 15 profile also verified restore, coverage, return wishes, scoped map controls and list expansion. |
+| Desktop performance | Five cold loads on the Apple M3 MacBook Air used Chromium 160 with Metal at 10 Mbps and 100 ms configured latency. Median selectable-map time was 1.125 seconds and each transferred 1,571,586 compressed response-body bytes. M4 measured 1.130 seconds and 1,565,117 bytes. The ten-second pan averaged 60 browser animation frames per second and warm search p95 was 4.5 ms. |
+
+**Implementation choices.** Country coverage uses all visits and stays visible as history filters change. The collection panels ship with the shell for focus and scroll restoration. The static checklist and map catalogue use the same place IDs. See the [M5 architecture](ARCHITECTURE.md#m5-personal-collections-implementation) and the [checklist review](DATA_SOURCES.md#what-counts-as-a-country).
+
+**Open verification.** The physical-phone, manual screen-reader and formative session checks carry forward to release verification.
 
 ## M6 Release the personal edition
 

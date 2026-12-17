@@ -37,6 +37,8 @@ M3 adds a travel journal button to the place panel. It spells out the current st
 
 M4 adds a trail picker to the header. The place panel shows the current step and lets the reader move, pause, or return to a trail. A featured profile starts with a credited photograph when available, followed by a concise fact and its source. On narrow screens the trail starts in the half-height sheet. Expanding it opens a full reading view, with a collapse control to see the map again.
 
+M5 places Explore, My Travels and Bucket List below the desktop header and along the bottom edge on mobile. My Travels leads with the geographic totals, then groups history by year. The country total opens a continent breakdown with an option to show the full checklist. Bucket List shows Dream first and marks return wishes inline. Show on map frames the filtered places and collapses the mobile list so the map controls stay reachable. Expanding the list preserves the filters.
+
 ## Map interactions
 
 - **Point or tap.** Hover can preview a name. Every action must also work without hover. Prioritize visible point symbols over polygons and offer a chooser for overlapping targets.

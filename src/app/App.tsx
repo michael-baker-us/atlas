@@ -1,4 +1,4 @@
-import { Archive, ArrowUpRight, Bookmark, Compass, Globe2, Layers3, List, Minus, Pause, Plus, RotateCcw, Route as RouteIcon } from 'lucide-react';
+import { Archive, ArrowRight, ArrowUpRight, Bookmark, Compass, Globe2, Layers3, List, Minus, Pause, Plus, RotateCcw, Route as RouteIcon } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPlaceSearch, nearbyPlaces } from '../data/discovery';
 import { describePlace, readPlaceId } from '../data/places';
@@ -7,7 +7,11 @@ import { readTrail, resolveTrail, trailForPlace, trailHash } from '../data/trail
 import type { TrailPosition } from '../data/trails';
 import { useCatalogue } from '../data/useCatalogue';
 import { useJournal } from '../data/useJournal';
+import { defaultCollection, projectCollection, summarizeTravels } from '../domain/collections';
+import type { CollectionState, CollectionView } from '../domain/collections';
 import { emptyPlace, statusLabel, travelMarks } from '../domain/journal';
+import AtlasNavigation from '../features/collections/AtlasNavigation';
+import CollectionPanel from '../features/collections/CollectionPanel';
 import { TrailNavigator } from '../features/discovery/TrailNavigator';
 import CountryDirectory from '../features/explore/CountryDirectory';
 import PlacePanel from '../features/explore/PlacePanel';
@@ -33,6 +37,7 @@ interface ViewState {
   scroll?: number;
   sheet?: SheetSize;
   resume?: TrailPosition;
+  collection?: CollectionState;
 }
 
 interface Route {
@@ -45,6 +50,8 @@ interface Route {
   preserveCamera?: boolean;
   trail?: TrailPosition;
   resume?: TrailPosition;
+  view?: CollectionView;
+  collection?: CollectionState;
 }
 
 function historyView(): ViewState | undefined {
@@ -55,8 +62,10 @@ function readRoute(): Route {
   const saved = historyView();
   const trail = readTrail(location.hash);
   const id = resolveTrail(trail)?.stop.placeId ?? readPlaceId(location.hash);
+  const view = location.hash === '#/travels' ? 'travels' : location.hash === '#/bucket-list' ? 'bucket-list' : undefined;
   return {
-    id, trail, resume: resolveTrail(saved?.resume) ? saved?.resume : undefined,
+    id, trail, view, collection: view ? saved?.collection : undefined,
+    resume: resolveTrail(saved?.resume) ? saved?.resume : undefined,
     depth: saved?.depth ?? 0, camera: saved?.camera, scroll: saved?.scroll,
     preserveCamera: !id && !saved?.camera,
   };
@@ -75,6 +84,8 @@ export default function App() {
   const [backupOpen, setBackupOpen] = useState(false);
   const [trailsOpen, setTrailsOpen] = useState(false);
   const [route, setRoute] = useState(readRoute);
+  const [collection, setCollection] = useState<CollectionState>(() => route.collection ?? defaultCollection);
+  const [frameRequest, setFrameRequest] = useState(0);
   const [sheet, setSheet] = useState<SheetSize>(() => historyView()?.sheet ?? (route.trail ? 'half' : 'peek'));
   const [choices, setChoices] = useState<{ places: Place[]; anchor: Coordinates } | null>(null);
   const atlas = useRef<HTMLElement>(null);
@@ -90,6 +101,7 @@ export default function App() {
   const directoryReturn = useRef<HTMLElement | null>(null);
   const committedRoute = useRef<Route>(null);
   const committedCamera = useRef<{ route: Route; controls: MapControls }>(null);
+  const framedRequest = useRef(0);
   const allPlaces = useMemo(() => [...countries.values(), ...cities], [countries, cities]);
   const byId = useMemo(() => new Map(allPlaces.map((place) => [place.id, place])), [allPlaces]);
   const search = useMemo(() => createPlaceSearch(allPlaces, countries), [allPlaces, countries]);
@@ -99,6 +111,15 @@ export default function App() {
   const mapReady = Boolean(controls) && !mapFailed;
   const journal = useJournal(mapReady || mapFailed || travelOpen || backupOpen);
   const marks = useMemo(() => travelMarks(journal.snapshot), [journal.snapshot]);
+  const collectionMarks = useMemo(() => route.view && journal.snapshot && collection.mapScope
+    ? projectCollection(journal.snapshot, byId, route.view, collection.filters) : undefined,
+  [byId, collection.filters, collection.mapScope, journal.snapshot, route.view]);
+  const indirectVisits = useMemo(() => {
+    if (!selected || selected.city || !journal.snapshot) return [];
+    const coverage = summarizeTravels(journal.snapshot.visits, byId).countries.get(selected.id);
+    if (!coverage || coverage.includes(selected.id)) return [];
+    return coverage.flatMap(id => byId.get(id) ?? []);
+  }, [byId, journal.snapshot, selected]);
   const placeJournal = useMemo(() => {
     if (!selected || !journal.snapshot) return emptyPlace;
     return {
@@ -107,15 +128,15 @@ export default function App() {
     };
   }, [selected, journal.snapshot]);
   const localCities = useMemo(() => selected && !selected.city
-    ? cities.filter((city) => city.city?.parent === selected.id)
-      .sort((a, b) => (a.city?.rank ?? 0) - (b.city?.rank ?? 0)).slice(0, 4) : [], [cities, selected]);
+    ? cities.filter((city) => city.city?.parent === selected.id && !indirectVisits.includes(city))
+      .sort((a, b) => (a.city?.rank ?? 0) - (b.city?.rank ?? 0)).slice(0, 4) : [], [cities, indirectVisits, selected]);
   const nearby = useMemo(() => selected ? nearbyPlaces(selected, selected.city
     ? cities : allPlaces.filter((place) => !localCities.includes(place) && place.city?.parent !== selected.id))
     : [], [allPlaces, cities, localCities, selected]);
 
   useEffect(() => {
-    if (route.id || backupOpen || [...marks.keys()].some((id) => id.startsWith('city-'))) requestCities();
-  }, [backupOpen, marks, requestCities, route.id]);
+    if (route.id || route.view || backupOpen || [...marks.keys()].some((id) => id.startsWith('city-'))) requestCities();
+  }, [backupOpen, marks, requestCities, route.id, route.view]);
 
   useEffect(() => {
     const restore = () => {
@@ -124,6 +145,7 @@ export default function App() {
       setTravelOpen(false);
       setTrailsOpen(false);
       setSheet(historyView()?.sheet ?? (nextRoute.trail ? 'half' : 'peek'));
+      setCollection(nextRoute.collection ?? defaultCollection);
       setRoute({ ...nextRoute, focus: true });
     };
     window.addEventListener('popstate', restore);
@@ -137,7 +159,7 @@ export default function App() {
     const narrow = width < 760;
     return {
       top: Math.min(narrow ? 132 : 92, height * 0.30),
-      bottom: narrow && panelBox ? Math.min(panelBox.height + 50, height * 0.60) : 64,
+      bottom: narrow ? Math.min(panelBox ? height - panelBox.top + 10 : 105, height * 0.59) : 64,
       left: Math.min(width * 0.1, 68),
       right: !narrow && panelBox ? panelBox.width + 60 : 31,
     };
@@ -149,7 +171,7 @@ export default function App() {
       committedRoute.current = route;
       if (panelScroll.current) panelScroll.current.scrollTop = route.scroll ?? 0;
       if (route.focus) {
-        const target = selected ? heading.current :
+        const target = selected || route.view ? heading.current :
           returnFocus.current?.isConnected ? returnFocus.current : searchInput.current;
         target?.focus({ preventScroll: true });
       }
@@ -163,6 +185,12 @@ export default function App() {
     }
   }, [controls, route, selected]);
 
+  useLayoutEffect(() => {
+    if (!controls || !collectionMarks || framedRequest.current === frameRequest) return;
+    framedRequest.current = frameRequest;
+    controls.frame([...collectionMarks.keys()].flatMap((id) => byId.get(id) ?? []));
+  }, [byId, collectionMarks, controls, frameRequest]);
+
   useEffect(() => {
     const dialog = choiceDialog.current;
     if (choices && !dialog?.open) dialog?.showModal();
@@ -175,15 +203,19 @@ export default function App() {
 
   function navigate(next: Omit<Route, 'depth'>, path: string, nextSheet: SheetSize, trigger?: HTMLElement | null) {
     if (trigger && !panel.current?.contains(trigger)) returnFocus.current = trigger;
+    setLayerMenu(false);
     let depth = route.depth;
     if (path !== location.hash) {
       history.replaceState({
         atlas: true, depth: route.depth, camera: controls?.snapshot(), scroll: panelScroll.current?.scrollTop, sheet,
         resume: route.resume,
+        collection: route.view ? collection : undefined,
       } satisfies ViewState, '');
       depth += 1;
-      history.pushState({ atlas: true, depth, resume: next.resume, sheet: nextSheet } satisfies ViewState, '', path);
+      history.pushState({ atlas: true, depth, resume: next.resume, sheet: nextSheet,
+        collection: next.collection } satisfies ViewState, '', path);
       setSheet(nextSheet);
+      if (next.view) setCollection(next.collection ?? defaultCollection);
     }
     setRoute({ ...next, depth });
   }
@@ -211,11 +243,30 @@ export default function App() {
 
   function clearSelection(reset = false) {
     const resume = route.trail ?? route.resume;
+    if (route.view) {
+      navigate({ id: null, resume, preserveCamera: !reset, focus: !reset }, '#/explore', 'peek');
+      return;
+    }
     history.replaceState({ atlas: true, depth: route.depth, resume } satisfies ViewState, '', location.pathname + location.search);
     setRoute({ id: null, depth: route.depth, preserveCamera: !reset, resume });
     setSheet('peek');
     const trigger = returnFocus.current?.isConnected ? returnFocus.current : searchInput.current;
     if (!reset) trigger?.focus();
+  }
+
+  function switchView(view?: CollectionView) {
+    if (view === route.view && !route.id) return;
+    const path = view === 'travels' ? '#/travels' : view === 'bucket-list' ? '#/bucket-list' : '#/explore';
+    navigate({ id: null, view, preserveCamera: true, focus: true, resume: route.trail ?? route.resume },
+      path, 'peek', document.activeElement instanceof HTMLElement ? document.activeElement : undefined);
+  }
+
+  function showCollectionOnMap() {
+    const compact = matchMedia('(max-width: 759px)').matches;
+    setCollection({ ...collection, mapScope: true, compact });
+    if (compact) heading.current?.focus({ preventScroll: true });
+    setLayers((current) => ({ ...current, personal: true }));
+    setFrameRequest((value) => value + 1);
   }
 
   function setPanelSize(size: SheetSize) {
@@ -249,16 +300,18 @@ export default function App() {
         searchInput.current?.focus();
       }}>Skip to place search</a>
       <main className="atlas" ref={atlas} aria-label="Atlas world explorer"
+        data-view={route.view ?? 'explore'}
         data-map-state={mapFailed ? 'unavailable' : mapReady ? 'ready' : 'loading'}
         onKeyDown={(event) => {
           if (event.key !== 'Escape' || directoryOpen || choices || travelOpen || backupOpen || trailsOpen) return;
+          if (event.target instanceof HTMLSelectElement) return;
           if (layerMenu) {
             setLayerMenu(false);
             layerTrigger.current?.focus();
-          } else if (selected) clearSelection();
+          } else if (selected || route.view) clearSelection();
         }}>
         {!mapFailed && <Suspense fallback={null}>
-          <MapView selected={selected} cities={cities} layers={layers} getPadding={padding} travel={marks} places={byId}
+          <MapView selected={selected} cities={cities} layers={layers} getPadding={padding} travel={collectionMarks ?? marks} places={byId}
             placeName={(id) => byId.get(id)?.name} onPick={handleMapPick} onReady={setControls}
             onExploreCities={requestCities} onFailure={mapFailure} />
         </Suspense>}
@@ -288,8 +341,9 @@ export default function App() {
             <Archive size={18} aria-hidden="true" />
           </button>
         </header>
+        <AtlasNavigation current={route.view} onChange={switchView} />
 
-        {!selected && mapReady && <section className="intro" aria-labelledby="world-title">
+        {!selected && !route.view && mapReady && <section className="intro" aria-labelledby="world-title">
           <h1 id="world-title">Explore the world</h1>
           <p>Select a country or city on the map.</p>
         </section>}
@@ -334,6 +388,11 @@ export default function App() {
         {selected && <PlacePanel key={selected.id} place={selected} countries={countries} nearby={nearby} cities={localCities}
           cityStatus={cityStatus} size={sheet} panelRef={panel} scrollRef={panelScroll} headingRef={heading}
           story={<>
+            {indirectVisits.length > 0 && <section>
+              <h3>Country counted through city visits</h3>
+              {indirectVisits.map((place) => <button key={place.id} type="button" className={styles.placeLink}
+                onClick={() => openPlace(place)}>{place.name}<ArrowRight size={16} aria-hidden="true" /></button>)}
+            </section>}
             {reading && <TrailNavigator trail={reading.trail} step={reading.step} onGo={openTrail} onFinish={() => leaveTrail(true)} />}
             {featured && <Suspense fallback={null}><EditorialProfile placeId={selected.id} /></Suspense>}
           </>}
@@ -347,14 +406,20 @@ export default function App() {
             <RouteIcon size={16} aria-hidden="true" /> Read trail
           </button> : undefined}
           journalAction={<button type="button" className={styles.journalEntry}
-            aria-label={journal.snapshot ? `Open travel journal · ${statusLabel(placeJournal)}` : 'Open travel journal'}
+            aria-label={journal.snapshot && !indirectVisits.length ? `Open travel journal · ${statusLabel(placeJournal)}` : 'Open travel journal'}
             onClick={() => setTravelOpen(true)}>
             <Bookmark size={16} aria-hidden="true" />
-            {journal.snapshot ? statusLabel(placeJournal) : 'Travel journal'}
+            {journal.snapshot && !indirectVisits.length ? statusLabel(placeJournal) : 'Travel journal'}
           </button>}
           canGoBack={route.depth > 0} onBack={() => history.back()} onClose={() => clearSelection()}
           onSize={setPanelSize} onFrame={controls ? () => controls.locate(selected) : undefined} onPick={(place) => openPlace(place)}
           onRetry={retryCities} />}
+        {route.view && <CollectionPanel key={route.view} view={route.view} state={collection} records={journal.snapshot}
+            places={byId} countries={countries} catalogueStatus={cityStatus} mapReady={mapReady}
+            loading={!journal.snapshot && !journal.unavailable} unavailable={journal.unavailable}
+            panelRef={panel} scrollRef={panelScroll} headingRef={heading} onState={setCollection}
+            onPick={(place) => openPlace(place)} onFrame={showCollectionOnMap} onExplore={() => switchView()}
+            onTrails={() => setTrailsOpen(true)} onRetry={journal.retry} />}
         <div className="visuallyHidden" role="status" aria-live="polite">{selected ? `Selected ${selected.name}` : ''}</div>
 
         <footer className="mapCredits">

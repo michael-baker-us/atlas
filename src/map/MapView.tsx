@@ -4,6 +4,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Feature, Point } from 'geojson';
 import type { FilterSpecification, GeoJSONSource, PaddingOptions, Point as ScreenPoint } from 'maplibre-gl';
 import type { Coordinates, Place } from '../data/places';
+import { enclosingPoints } from '../domain/collections';
 import type { TravelMark } from '../domain/journal';
 import sourcePlaceIds from '../../data/place-ids.json';
 import { addTravelImages, travelIcon } from './travelStyle';
@@ -22,6 +23,7 @@ export interface MapControls {
   zoom: (amount: number) => void;
   reset: () => void;
   locate: (place: Place, anchor?: Coordinates, animated?: boolean) => void;
+  frame: (places: Place[]) => void;
   snapshot: () => Camera;
   restore: (camera: Camera) => void;
 }
@@ -171,6 +173,17 @@ export default function MapView({
       onReady({
         zoom: (amount) => map.zoomTo(map.getZoom() + amount, { duration: duration(220) }),
         reset, locate,
+        frame: (destinations) => {
+          if (destinations.length === 1) return locate(destinations[0]);
+          const bounds = enclosingPoints(destinations.map((place) => place.center));
+          if (!bounds) return;
+          const [west, south, east, north] = bounds;
+          const shift = 360 * Math.round((map.getCenter().lng - (west + east) / 2) / 360);
+          map.stop().fitBounds([[west + shift - 0.15, Math.max(-84, south - 0.1)],
+            [east + shift + 0.15, Math.min(84, north + 0.1)]], {
+            padding: getPadding(), maxZoom: 5.8, duration: duration(520), linear: true,
+          });
+        },
         snapshot: () => ({ center: map.getCenter().toArray(), zoom: map.getZoom(), padding: map.getPadding() }),
         restore: (camera) => { map.stop().jumpTo(camera); },
       });

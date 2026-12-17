@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-**Current status · Planning approved.** No implementation milestone has started. M1 is the next engineering task.
+**Current status · M1 implemented.** Desktop and touch-emulated checks pass. Physical-phone verification remains open. M2 is pending.
 
 Each milestone ends in a working demonstration with its own acceptance test. **Stop after M2 for a map review.** Defer journal and editorial expansion until exploring the empty world feels satisfying on a phone and a laptop.
 
@@ -24,6 +24,23 @@ Use the [performance targets](ARCHITECTURE.md#performance-targets-to-validate), 
 **Accept when** a user can select France and Norway independently on a cold load under the project path with third-party requests blocked. With WebGL disabled, the user can still browse and select places in the directory. Record the first performance baseline and resolve budget misses before adding detail.
 
 **Test** geometry validity, duplicate IDs, missing assets, WebGL failure and the production build on desktop and a physical phone.
+
+### M1 verification
+
+Verified on 16 December 2026 from a local production build. Lint, the TypeScript and Vite build, five data tests, five Chromium browser tests and the desktop baseline passed.
+
+| Check | Result |
+| --- | --- |
+| Local map and independent selection | France selected directly on the map. Norway selected from the directory and restored by its URL. The browser blocked requests outside the project path. |
+| Data integrity | 243 stable catalogue IDs, unique rendered IDs, valid coordinate ranges and structurally valid rings and lines. |
+| Recovery | Directory selection works with WebGL disabled. Retrying a missing geometry file restores the map and retains the selected place. |
+| Narrow layout | Zoom, reset and directory selection work at 320 CSS px with touch emulation. Keyboard focus recovery and automated axe checks passed. |
+| Desktop load | Five cold loads on an Apple M3 MacBook Air with Chromium 160 and Metal graphics. At 10 Mbps and 100 ms configured latency, median selectable-map time was 1.104 seconds. The local gzip server transferred 1,518,549 response-body bytes through readiness. |
+| Desktop pan | The repeatable ten-second pan averaged 60 browser animation frames per second with Metal. The earlier software-rendered run averaged 44.3. |
+
+**Open verification.** Run the same load and pan checks on a physical phone. No physical phone was connected during this milestone. Check compression on the deployed host during release verification.
+
+**Implementation choices.** Vite emits a same-origin MapLibre worker, labels use system fonts, and the country outline uses style filters. The directory offers a local name filter so the WebGL fallback remains usable. See [M1 implementation details](ARCHITECTURE.md#m1-implementation-details).
 
 ## M2 Finish the exploration experience
 

@@ -1,6 +1,14 @@
 # Geographic data and sources
 
-Ship reviewed snapshots with the application. Keep search local, preserve source credits and ensure a source outage cannot interrupt exploration. The following choices define the initial inputs. A release manifest and verified place mappings are still to be built.
+Ship reviewed snapshots with the application. Keep search local, preserve source credits and ensure a source outage cannot interrupt exploration.
+
+## M1 snapshot
+
+The checked-in files under `public/atlas/v1/` supply the country polygons, labels, tiny-place points, borders, selected lakes and catalogue. The [source manifest](../data/natural-earth.json) records pinned URLs, input checksums, licensing and output transformations. The [ID mapping](../data/place-ids.json) binds Natural Earth feature keys to Atlas place IDs. Keep those Atlas IDs stable when replacing a source.
+
+The directory has 243 entries drawn from 242 country and territory polygons and the Gibraltar point. Other tiny-country points reuse their corresponding catalogue place. This is the exploration catalogue. The travel checklist and its counting rules are tracked separately.
+
+Run `npm run data:build` to regenerate the files from the pinned inputs. For an offline rebuild, pass a directory containing the original files named for the keys in the manifest's `sources` object, with a `.json` extension. The script verifies checksums in either mode. Normal development and production builds use the checked-in snapshot.
 
 ## Source selection
 

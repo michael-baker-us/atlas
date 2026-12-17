@@ -24,6 +24,14 @@ Use React, strict TypeScript, Vite and a package lockfile. The application needs
 
 [Leaflet](https://leafletjs.com/reference.html) is a credible fallback for a simpler 2D map with SVG or Canvas if device testing rules out WebGL. It would shift more label placement and globe work into Atlas. [CesiumJS](https://cesium.com/platform/cesiumjs/) is a stronger fit if terrain and streamed 3D become central. A second rendering engine now would double interaction and visual testing. Keep 2D until an optional globe passes the same selection, labels, motion and device tests.
 
+### M1 implementation details
+
+- Vite builds the MapLibre worker as a local asset. The map component passes its resolved URL to MapLibre so the worker loads below the repository subpath.
+- Map labels use system fonts through MapLibre. There is no remote glyph service. The MapLibre distribution notice ships with the build.
+- M1 selection uses style filters against each feature's Atlas ID. This highlights all parts of a country with one filter change. Personal colors can use feature state when the personal overlay is introduced.
+- The directory filters the local country and territory catalogue by name or alias. Geographic search across countries and cities, camera history, and the full detail panel belong to M2.
+- The browser suite serves the built files under the project subpath with gzip enabled. The Vite preview command is for functional checks and serves the assets uncompressed in this environment.
+
 ## How the map works
 
 1. **Prepare assets before deployment.** Use a small TypeScript data task to validate longitude and latitude, filter attributes, join canonical IDs, compute label anchors, nearby links and camera bounds, then emit compact GeoJSON and a plain search index. Use shared-edge simplification only if measurements require it. Check geometry after every transformation.

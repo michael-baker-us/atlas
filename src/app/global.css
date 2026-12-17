@@ -1,0 +1,197 @@
+:root {
+  color-scheme: dark;
+  --ocean: #0a1624;
+  --panel: #111e2b;
+  --text: #f0f5f9;
+  --secondary: #a9bdcc;
+  --accent: #54dadb;
+  --focus: #f6d39d;
+  --border: #324957;
+  --serif: Georgia, 'Times New Roman', serif;
+  --gutter: clamp(.8rem, 2.4vw, 2.25rem);
+  color: var(--text);
+  background: var(--ocean);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:disabled { cursor: wait; opacity: .6; }
+button, summary { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+a { color: var(--accent); }
+.atlas { min-height: 24rem; height: 100dvh; position: relative; overflow: hidden; isolation: isolate; }
+.atlas > .mapCanvas { position: absolute; inset: 0; }
+
+.masthead {
+  position: absolute;
+  z-index: 2;
+  top: max(var(--gutter), env(safe-area-inset-top));
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  pointer-events: none;
+}
+.masthead button { pointer-events: auto; }
+.wordmark {
+  display: inline-flex;
+  gap: .55rem;
+  align-items: center;
+  min-height: 44px;
+  padding: .1rem .6rem .1rem 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ocean);
+  font: 400 2.15rem/1 var(--serif);
+  letter-spacing: -.045em;
+}
+.wordmark svg { color: var(--accent); flex: none; }
+.directoryButton, .locateButton, .mapNotice button, .catalogueError button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: .6rem;
+  padding: .4rem .9rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .875rem;
+  font-weight: 550;
+}
+.directoryButton svg, .locateButton svg { color: var(--accent); }
+
+.intro {
+  position: absolute;
+  z-index: 1;
+  top: max(5.3rem, calc(var(--gutter) + 3.6rem));
+  left: var(--gutter);
+  right: calc(var(--gutter) + 3.6rem);
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--gutter) - 3.5rem);
+  pointer-events: none;
+  text-shadow: 0 2px 8px #020913, 0 0 16px #0a1624;
+}
+.intro h1 { margin: 0; font: 400 clamp(1.9rem, 4vw, 3.1rem)/1.08 var(--serif); letter-spacing: -.04em; }
+.intro p { margin: .55rem 0 0; color: var(--secondary); font-size: .875rem; max-width: 24rem; }
+
+.mapTools {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  top: max(5.3rem, calc(var(--gutter) + 3.6rem));
+  display: grid;
+  gap: .65rem;
+}
+.zoomTools, .resetButton { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.zoomTools { display: grid; }
+.zoomTools button + button { border-top: 1px solid var(--border); border-radius: 0 0 7px 7px; }
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+}
+.iconButton:hover, button:not(:disabled):hover:not(.wordmark) { background: #1b3542; }
+.resetButton { background: var(--panel); border: 1px solid var(--border); width: 46px; }
+.zoomTools .iconButton:focus-visible { outline-offset: -3px; }
+
+.selection {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  bottom: calc(max(var(--gutter), env(safe-area-inset-bottom)) + 2.5rem);
+  width: min(360px, calc(100% - 2 * var(--gutter)));
+  padding: 1rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 6px 25px #0409135c;
+}
+.selectionTop { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: -.4rem; }
+.selectionTop p { margin: 0; font-size: .8rem; color: var(--secondary); }
+.selectionTop .iconButton { margin-right: -.55rem; }
+.selection h2 { margin: -.1rem 0 0; font: 400 clamp(1.65rem, 4vw, 2.4rem)/1.05 var(--serif); overflow-wrap: anywhere; }
+.locateButton { margin-top: .85rem; background: #162b37; }
+
+.mapNotice {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(26rem, calc(100% - 3rem));
+  padding: 1rem;
+  text-align: center;
+  background: var(--ocean);
+  border-radius: 10px;
+}
+.mapNotice svg { color: var(--accent); }
+.mapNotice h1 { font: 400 1.65rem/1.15 var(--serif); margin: .55rem 0; }
+.mapNotice p { color: var(--secondary); margin: .55rem 0 1rem; }
+.catalogueError {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 4.5rem;
+  padding: .8rem;
+  z-index: 3;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.catalogueError p { margin: 0 0 .5rem; }
+.mapCredits {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: max(.35rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  font-size: .75rem;
+}
+.mapCredits details { pointer-events: auto; }
+.mapCredits summary, .credit { background: var(--ocean); color: var(--secondary); border-radius: 5px; padding: .3rem .45rem; }
+.mapCredits summary { cursor: pointer; display: list-item; line-height: 2; }
+.creditsPanel {
+  position: absolute;
+  bottom: 2.6rem;
+  left: 0;
+  max-width: min(21rem, 100%);
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .875rem;
+  box-shadow: 0 8px 20px #0007;
+}
+.creditsPanel p { margin: 0 0 .65rem; color: var(--secondary); }
+.creditsPanel a { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; }
+.creditsPanel a + a { margin-left: .9rem; }
+
+.skipLink { position: fixed; z-index: 10; top: .5rem; left: .5rem; padding: .6rem; background: var(--panel); transform: translateY(-160%); }
+.skipLink:focus { transform: none; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 679px) {
+  .intro p { max-width: 13rem; }
+  .wordmark { font-size: 1.8rem; }
+  .selection { padding: .75rem .95rem; }
+}
+
+@media (max-height: 520px) {
+  .atlas { min-height: 20rem; }
+  .intro p { display: none; }
+  .mapNotice { top: 52%; }
+  .selection { padding-block: .6rem; }
+}

@@ -2,7 +2,7 @@
 
 Atlas is a personal world atlas for exploring places, recording visits and remembering where you want to go. The map is the home screen. You can follow a trail from Lisbon to Madeira and the Azores before entering a single trip.
 
-**Status · M6 release candidate.** Open **My Travels** to browse your visit history and country coverage. Open **Bucket List** to filter wishes and show them on the map. Search, trails, and the local journal also work without WebGL. See the [M6 verification](docs/ROADMAP.md#m6-verification).
+**Status · M6 deployed to GitHub Pages.** Open **My Travels** to browse your visit history and country coverage. Open **Bucket List** to filter wishes and show them on the map. Search, trails, and the local journal also work without WebGL. [Open Atlas](https://michael-baker-us.github.io/atlas/) · [M6 verification](docs/ROADMAP.md#m6-verification)
 
 ## Run Atlas locally
 

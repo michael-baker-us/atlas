@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-**Current status · M6 release candidate.** The static artifact and local rollback have been verified. Publishing and hosted verification await an approved destination and release authorization. Formative sessions, physical-phone testing and manual screen-reader checks remain open.
+**Current status · M6 deployed to GitHub Pages.** The static artifact and local rollback have been verified. Formative sessions, physical-phone testing and manual screen-reader checks remain open. [Open Atlas](https://michael-baker-us.github.io/atlas/)
 
 Each milestone ends in a working demonstration with its own acceptance test. **Stop after M2 for a map review.** Defer journal and editorial expansion until exploring the empty world feels satisfying on a phone and a laptop.
 
@@ -170,7 +170,9 @@ Candidate verified on 17 December 2026 from the local production build on an App
 
 **Implementation choices.** The deploy workflow is manually dispatched with a verified build run ID so release and rollback use tested files without rebuilding. Missing lazy bundles are isolated to the affected part of the app. The map credits now link to a local page with geographic references and bundled software notices. See [release architecture](ARCHITECTURE.md#build-release-and-rollback) and [release credits](DATA_SOURCES.md#release-credits-and-notices).
 
-**Open verification.** The local repository has no configured remote. On an approved host, verify the workflows, HTTPS and compression, the public deep link, and the fresh-profile journal journey. Physical iOS Safari and Android Chrome performance, manual VoiceOver and TalkBack checks, and the five formative sessions need devices or participants.
+**Hosted verification.** On 17 December 2026, GitHub Pages deployed the verified artifact from `2cd3f96`. The live document loads the compiled assets under `/atlas/assets/`, and the JavaScript entry and MapLibre worker return gzip over HTTPS. Chromium, Firefox and WebKit passed the live deep-link, map, save, restore and credits checks. Linux verification used a virtual display for Firefox and WebKit to check WebGL rendering. [Verification run](https://github.com/michael-baker-us/atlas/actions/runs/50133977189) · [Deployment run](https://github.com/michael-baker-us/atlas/actions/runs/50134778214)
+
+**Open verification.** Physical iOS Safari and Android Chrome performance, manual VoiceOver and TalkBack checks, and the five formative sessions need devices or participants.
 
 ## Evidence and follow-up
 

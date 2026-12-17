@@ -27,6 +27,8 @@ Confirm the repository visibility, trusted host, HTTPS and `/atlas/` subpath bef
 
 Run **Release Atlas** from `main` and enter the ID of the approved **Verify Atlas** run. The workflow checks that the run succeeded on a `main` push in this repository and that Pages reports the `/atlas` base path. It deploys the verified files from that run, then opens a deep link on the live site and tests saving, revisiting, restoring and credits in fresh browser profiles.
 
+If the live HTML still references `/src/main.tsx`, Pages is serving the source from a previous branch deployment. The **Release Atlas** workflow publishes the built HTML, which references JavaScript under `/atlas/assets/`. A green **Verify Atlas** run produces the artifact for release. Its Linux Firefox and WebKit smoke tests use a virtual display and software graphics so they can verify the map renders.
+
 Record the URL, source commit and workflow IDs. In a fresh profile, confirm the site serves compressed assets, the map and worker come from the same subpath, and the hosted browser and device checks still pass. If a stale tab references a retired map chunk, the directory remains usable and **Reload Atlas** requests the current document.
 
 ## Rehearse a rollback

@@ -27,12 +27,16 @@ jobs:
       - run: npm run release:check
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
-      - run: npm run test:release -- --grep @hosted
+      - name: Firefox release smoke test
+        run: xvfb-run -a npm run test:release -- --grep @hosted --headed
         env:
           ATLAS_BROWSER: firefox
-      - run: npm run test:release -- --grep @hosted
+          LIBGL_ALWAYS_SOFTWARE: '1'
+      - name: WebKit release smoke test
+        run: xvfb-run -a npm run test:release -- --grep @hosted --headed
         env:
           ATLAS_BROWSER: webkit
+          LIBGL_ALWAYS_SOFTWARE: '1'
       - uses: actions/upload-artifact@v7
         if: github.event_name == 'push'
         with:

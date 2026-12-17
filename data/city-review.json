@@ -1,0 +1,7 @@
+{
+  "parentOverrides": { "SSD": "sds", "SJM": "nor" },
+  "aliases": {
+    "1159149837": ["Santiago de los Caballeros"],
+    "1159151273": ["Lisboa"]
+  }
+}

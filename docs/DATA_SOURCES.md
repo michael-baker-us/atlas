@@ -10,6 +10,14 @@ The directory has 243 entries drawn from 242 country and territory polygons and 
 
 Run `npm run data:build` to regenerate the files from the pinned inputs. For an offline rebuild, pass a directory containing the original files named for the keys in the manifest's `sources` object, with a `.json` extension. The script verifies checksums in either mode. Normal development and production builds use the checked-in snapshot.
 
+## M2 city snapshot
+
+The 1:10 million Natural Earth populated-places file supplies 5,483 search entries. Atlas keeps populated places and administrative capitals with a scale rank of 7 or better. This includes Porto and Akureyri and leaves out scientific stations, historic sites and lower-ranked settlements. Each city result displays its mapped country or territory and its subdivision when available. City labels appear at progressively closer zooms.
+
+The checked-in [city review rules](../data/city-review.json) reconcile South Sudan's source code and map Svalbard and Jan Mayen city entries to Norway. They also hold reviewed search aliases. The initial city IDs use the pinned Natural Earth feature key with a `city-` prefix in Atlas. On refresh, preserve those Atlas IDs with an explicit mapping if an upstream key changes. Validate new parent mappings before publishing.
+
+The compact city snapshot is separate from the first map load. A missing or malformed file leaves country search available. Nearby distances refer to published label or city points and use great-circle distance. They provide geographic context for exploration.
+
 ## Source selection
 
 - **Boundaries and labels.** [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/) is [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Credit it voluntarily. It generalizes borders and defaults to de facto control. Use its disputed line classifications where available, explain the viewpoint in Map information and review ambiguous cases. Never use these polygons for legal or navigational precision.

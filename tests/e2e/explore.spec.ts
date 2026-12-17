@@ -41,8 +41,11 @@ test('opening the directory and closing it works by keyboard', async ({ page }) 
   await page.goto('/atlas/');
   await expect(page.getByRole('button', { name: 'Country directory' })).toBeEnabled();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Skip to country directory' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Skip to place search' })).toBeFocused();
   await page.keyboard.press('Enter');
+  await expect(page.getByRole('combobox')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Country directory' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('searchbox')).toBeFocused();
   await page.keyboard.press('Escape');

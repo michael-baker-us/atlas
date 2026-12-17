@@ -61,6 +61,24 @@ test('record the desktop cold-load and pan baseline', async ({ browser, baseURL 
         }
         await page.mouse.up();
         console.log(`Pan sample: ${(await animationFrames) / 10} browser animation frames per second`);
+
+        const input = page.getByRole('combobox');
+        await input.fill('Sao Paulo');
+        await expect(page.getByRole('option').first()).toContainText('São Paulo');
+        const queries = [
+          ['Sao Paulo', 'São Paulo'], ['Santiago', 'Santiago'], ['Lisbon', 'Lisbon'],
+          ['Fiji', 'Fiji'], ['Cote d\'Ivoire', 'Ivory Coast'],
+        ];
+        const searchTimes: number[] = [];
+        for (let trial = 0; trial < 50; trial++) {
+          const [query, label] = queries[(trial + 1) % queries.length];
+          const start = performance.now();
+          await input.fill(query);
+          await expect(page.getByRole('option').first()).toContainText(label);
+          searchTimes.push(performance.now() - start);
+        }
+        const p95 = searchTimes.sort((a, b) => a - b)[47];
+        console.log(`Warm search p95: ${p95.toFixed(1)} ms over 50 queries`);
       }
     } finally {
       await context.close();

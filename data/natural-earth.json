@@ -24,12 +24,17 @@
     "lakes": {
       "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_lakes.geojson",
       "sha256": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52"
+    },
+    "populated_places_simple": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places_simple.geojson",
+      "sha256": "fd3fa867a320cbd5c5b6bb5bc550afeec2939fb2cef688e508007282a55ac42f"
     }
   },
   "outputs": {
     "catalog.json": "Mapped country names, search aliases, label anchors and primary extents",
     "countries.geojson": "Country geometry rounded to five decimal places",
     "labels.geojson": "Country label anchors with rank and tiny country points",
-    "context.geojson": "Land borders, disputed lines and selected major lakes"
+    "context.geojson": "Land borders, disputed lines and selected major lakes",
+    "cities.json": "Curated populated places with Atlas parent IDs, labels, subdivision, coordinates and map rank"
   }
 }

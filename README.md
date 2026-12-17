@@ -2,7 +2,7 @@
 
 Atlas is a personal world atlas for exploring places, recording visits and remembering where you want to go. The map is the home screen. You can follow a trail from Lisbon to Madeira and the Azores before entering a single trip.
 
-**Status · M1 map foundation.** Explore the interactive world map, select a country or territory, or use the directory when WebGL is unavailable. See the [M1 verification results](docs/ROADMAP.md#m1-prove-the-map-can-ship).
+**Status · M2 map review.** Explore the interactive world map, search countries and selected cities, and follow nearby places. The search and country directory also work without WebGL. See the [M2 review](docs/ROADMAP.md#m2-finish-the-exploration-experience).
 
 ## Run Atlas locally
 
@@ -15,7 +15,7 @@ npm run dev
 
 Open [the development map](http://localhost:5173/atlas/). To preview the production build, run `npm run build` and `npm run preview`, then open [the production preview](http://localhost:4173/atlas/).
 
-Run `npm run lint` and `npm test` for code and snapshot checks. For production browser checks, run `npx playwright install chromium`, `npm run build` and `npm run test:e2e`. Run `npm run test:baseline` to repeat the desktop load and pan measurements against the built files.
+Run `npm run lint` and `npm test` for code and snapshot checks. For production browser checks, run `npx playwright install chromium`, `npm run build` and `npm run test:e2e`. Run `npm run test:baseline` to repeat the desktop load, pan and warm search measurements against the built files.
 
 ## First release
 

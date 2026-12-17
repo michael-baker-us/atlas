@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
-import type { Place } from '../src/data/places';
+import type { CityRow, Place } from '../src/data/places';
+import cityReview from '../data/city-review.json';
 import manifest from '../data/natural-earth.json';
 import placeIds from '../data/place-ids.json';
 import { coordinate, normalizeGeometry, primaryBounds, validateLines } from './geometry';
@@ -40,10 +41,10 @@ function collection(features: Feature[]): FeatureCollection {
   return { type: 'FeatureCollection', features };
 }
 
-const [countrySource, tinySource, borders, disputed, lakes] = await Promise.all([
+const [countrySource, tinySource, borders, disputed, lakes, citySource] = await Promise.all([
   readSource('admin_0_countries'), readSource('admin_0_tiny_countries'),
   readSource('admin_0_boundary_lines_land'), readSource('admin_0_boundary_lines_disputed_areas'),
-  readSource('lakes'),
+  readSource('lakes'), readSource('populated_places_simple'),
 ]);
 
 const ids: Record<string, string> = placeIds;
@@ -81,6 +82,7 @@ for (const { properties: p, geometry: raw } of tinySource) {
   if (geometry.type !== 'Point') throw new Error('Expected tiny place point');
   const placeId = countryBySourceCode.get(p.ADM0_A3) ?? ids[String(p.NE_ID)];
   if (!placeId) throw new Error(`Missing Atlas ID for ${p.NAME}`);
+  countryBySourceCode.set(p.ADM0_A3, placeId);
   if (!places.has(placeId)) {
     const center = coordinate(geometry.coordinates);
     const [x, y] = center;
@@ -103,11 +105,31 @@ const context = [
     .map((feature) => ({ feature, kind: 'lake' })),
 ].map(({ feature, kind }, index) => record(index + 1, normalizeGeometry(feature.geometry), { kind }));
 
+const cityParents: Record<string, string> = cityReview.parentOverrides;
+const cityAliases: Record<string, string[]> = cityReview.aliases;
+const cities: CityRow[] = [];
+const cityIds = new Set<number>();
+for (const { properties: p, geometry } of citySource) {
+  if (!p || !/^(populated place|admin-)/i.test(p.featurecla) || p.scalerank > 7) continue;
+  const parent = cityParents[p.adm0_a3] ?? countryBySourceCode.get(p.adm0_a3);
+  if (!parent || !places.has(parent)) throw new Error(`Unmapped city parent: ${p.name} (${p.adm0_a3})`);
+  if (geometry.type !== 'Point' || cityIds.has(p.ne_id) || !Number.isSafeInteger(p.ne_id)) {
+    throw new Error(`Invalid or duplicate city: ${p.name}`);
+  }
+  cityIds.add(p.ne_id);
+  const [x, y] = coordinate(geometry.coordinates);
+  const row: CityRow = [p.ne_id, p.name, parent, p.adm1name ?? '', x, y, p.scalerank];
+  if (cityAliases[p.ne_id]) row.push(cityAliases[p.ne_id]);
+  cities.push(row);
+}
+cities.sort((a, b) => a[0] - b[0]);
+
 const catalogue = [...places.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const output = 'public/atlas/v1';
 await mkdir(output, { recursive: true });
 await Promise.all(Object.entries({
   'catalog.json': catalogue,
+  'cities.json': cities,
   'countries.geojson': collection(countries),
   'labels.geojson': collection(labels),
   'context.geojson': collection(context),

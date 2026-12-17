@@ -33,7 +33,7 @@ const oceans: FeatureCollection<Point> = {
   })),
 };
 
-const countryLabels: LayerSpecification[] = [
+export const countryLabels: LayerSpecification[] = [
   { rank: 2, minzoom: 0 },
   { rank: 3, minzoom: 1.55 },
   { rank: 4, minzoom: 2.4 },
@@ -55,6 +55,24 @@ const countryLabels: LayerSpecification[] = [
   paint: { 'text-color': '#d8e6ed', 'text-halo-color': '#152635', 'text-halo-width': 1.2 },
 }));
 
+export const cityLayers: LayerSpecification[] = [
+  { rank: 2, minzoom: 3.35 },
+  { rank: 5, minzoom: 4.65 },
+  { rank: 7, minzoom: 5.75 },
+].map(({ rank, minzoom }, index) => ({
+  id: `cities-${rank}`, type: 'symbol', source: 'cities', minzoom,
+  filter: ['all', ['>', ['get', 'rank'], index === 0 ? -1 : index === 1 ? 2 : 5],
+    ['<=', ['get', 'rank'], rank]],
+  layout: {
+    'symbol-sort-key': ['get', 'rank'],
+    'text-field': ['format', '• ', { 'font-scale': 1.18 }, ['get', 'name'], {}],
+    'text-font': ['sans-serif'],
+    'text-size': ['interpolate', ['linear'], ['zoom'], 3, 10, 6, 13],
+    'text-padding': 5,
+  },
+  paint: { 'text-color': '#adc5d3', 'text-halo-color': '#0a1624', 'text-halo-width': 1.5 },
+}));
+
 export const mapStyle: StyleSpecification = {
   version: 8,
   sources: {
@@ -63,6 +81,8 @@ export const mapStyle: StyleSpecification = {
     context: { type: 'geojson', data: `${atlasAssets}context.geojson` },
     grid: { type: 'geojson', data: grid },
     oceans: { type: 'geojson', data: oceans },
+    cities: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+    'chosen-city': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
   },
   layers: [
     { id: 'ocean', type: 'background', paint: { 'background-color': '#0a1624' } },
@@ -110,9 +130,14 @@ export const mapStyle: StyleSpecification = {
     {
       id: 'tiny', type: 'circle', source: 'labels', minzoom: 3,
       filter: ['==', ['get', 'kind'], 'tiny'],
-      paint: { 'circle-radius': 2.5, 'circle-color': '#9ab5c4', 'circle-stroke-color': '#0a1624', 'circle-stroke-width': 1 },
+      paint: { 'circle-radius': 3.3, 'circle-color': '#aec9d4', 'circle-stroke-color': '#0a1624', 'circle-stroke-width': 1 },
     },
     ...countryLabels,
+    ...cityLayers,
+    {
+      id: 'chosen-city-marker', type: 'circle', source: 'chosen-city',
+      paint: { 'circle-color': '#54dadb', 'circle-radius': 6, 'circle-stroke-color': '#0a1624', 'circle-stroke-width': 2 },
+    },
     {
       id: 'active-point', type: 'circle', source: 'labels',
       filter: ['all', ['==', ['get', 'kind'], 'tiny'], ['==', ['get', 'place'], '']],
